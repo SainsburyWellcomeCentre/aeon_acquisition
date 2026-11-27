@@ -12,7 +12,7 @@ namespace Aeon.Ephys
     /// <summary>
     /// Represents the acquisition settings of the breakout board analog IO channels.
     /// </summary>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.10.0.0 (Newtonsoft.Json v13.0.0.0, YamlDotNet v16.0.0.0)")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.11.1.0 (Newtonsoft.Json v13.0.0.0, YamlDotNet v16.0.0.0)")]
     [System.ComponentModel.DescriptionAttribute("Represents the acquisition settings of the breakout board analog IO channels.")]
     [Bonsai.WorkflowElementCategoryAttribute(Bonsai.ElementCategory.Source)]
     [Bonsai.CombinatorAttribute(MethodName="Generate")]
@@ -29,7 +29,31 @@ namespace Aeon.Ephys
         {
             _enable = true;
             _inputRange = new System.Collections.Generic.List<OpenEphys.Onix1.AnalogIOVoltageRange>();
+            _inputRange.Add(OpenEphys.Onix1.AnalogIOVoltageRange.TenVolts);
+            _inputRange.Add(OpenEphys.Onix1.AnalogIOVoltageRange.TenVolts);
+            _inputRange.Add(OpenEphys.Onix1.AnalogIOVoltageRange.TenVolts);
+            _inputRange.Add(OpenEphys.Onix1.AnalogIOVoltageRange.TenVolts);
+            _inputRange.Add(OpenEphys.Onix1.AnalogIOVoltageRange.TenVolts);
+            _inputRange.Add(OpenEphys.Onix1.AnalogIOVoltageRange.TenVolts);
+            _inputRange.Add(OpenEphys.Onix1.AnalogIOVoltageRange.TenVolts);
+            _inputRange.Add(OpenEphys.Onix1.AnalogIOVoltageRange.TenVolts);
+            _inputRange.Add(OpenEphys.Onix1.AnalogIOVoltageRange.TenVolts);
+            _inputRange.Add(OpenEphys.Onix1.AnalogIOVoltageRange.TenVolts);
+            _inputRange.Add(OpenEphys.Onix1.AnalogIOVoltageRange.TenVolts);
+            _inputRange.Add(OpenEphys.Onix1.AnalogIOVoltageRange.TenVolts);
             _direction = new System.Collections.Generic.List<OpenEphys.Onix1.AnalogIODirection>();
+            _direction.Add(OpenEphys.Onix1.AnalogIODirection.Input);
+            _direction.Add(OpenEphys.Onix1.AnalogIODirection.Input);
+            _direction.Add(OpenEphys.Onix1.AnalogIODirection.Input);
+            _direction.Add(OpenEphys.Onix1.AnalogIODirection.Input);
+            _direction.Add(OpenEphys.Onix1.AnalogIODirection.Input);
+            _direction.Add(OpenEphys.Onix1.AnalogIODirection.Input);
+            _direction.Add(OpenEphys.Onix1.AnalogIODirection.Input);
+            _direction.Add(OpenEphys.Onix1.AnalogIODirection.Input);
+            _direction.Add(OpenEphys.Onix1.AnalogIODirection.Input);
+            _direction.Add(OpenEphys.Onix1.AnalogIODirection.Input);
+            _direction.Add(OpenEphys.Onix1.AnalogIODirection.Input);
+            _direction.Add(OpenEphys.Onix1.AnalogIODirection.Input);
         }
     
         protected AnalogIOConfiguration(AnalogIOConfiguration other)
@@ -61,7 +85,7 @@ namespace Aeon.Ephys
         /// The input voltage range of each channel, in channel order.
         /// </summary>
         [System.Xml.Serialization.XmlIgnoreAttribute()]
-        [Newtonsoft.Json.JsonPropertyAttribute("inputRange")]
+        [Newtonsoft.Json.JsonPropertyAttribute("inputRange", ObjectCreationHandling=Newtonsoft.Json.ObjectCreationHandling.Replace)]
         [YamlDotNet.Serialization.YamlMemberAttribute(Alias="inputRange")]
         [System.ComponentModel.DescriptionAttribute("The input voltage range of each channel, in channel order.")]
         public System.Collections.Generic.List<OpenEphys.Onix1.AnalogIOVoltageRange> InputRange
@@ -80,7 +104,7 @@ namespace Aeon.Ephys
         /// The direction of each channel, in channel order.
         /// </summary>
         [System.Xml.Serialization.XmlIgnoreAttribute()]
-        [Newtonsoft.Json.JsonPropertyAttribute("direction")]
+        [Newtonsoft.Json.JsonPropertyAttribute("direction", ObjectCreationHandling=Newtonsoft.Json.ObjectCreationHandling.Replace)]
         [YamlDotNet.Serialization.YamlMemberAttribute(Alias="direction")]
         [System.ComponentModel.DescriptionAttribute("The direction of each channel, in channel order.")]
         public System.Collections.Generic.List<OpenEphys.Onix1.AnalogIODirection> Direction
@@ -202,7 +226,7 @@ namespace Aeon.Ephys
     /// <summary>
     /// Represents the acquisition settings of the ONIX breakout board.
     /// </summary>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.10.0.0 (Newtonsoft.Json v13.0.0.0, YamlDotNet v16.0.0.0)")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.11.1.0 (Newtonsoft.Json v13.0.0.0, YamlDotNet v16.0.0.0)")]
     [System.ComponentModel.DescriptionAttribute("Represents the acquisition settings of the ONIX breakout board.")]
     [Bonsai.WorkflowElementCategoryAttribute(Bonsai.ElementCategory.Source)]
     [Bonsai.CombinatorAttribute(MethodName="Generate")]
@@ -227,6 +251,32 @@ namespace Aeon.Ephys
             _heartbeat.BeatsPerSecond = 100;
             _analogIo = new AnalogIOConfiguration();
             _analogIo.Enable = true;
+            _analogIo.InputRange = new System.Collections.Generic.List<OpenEphys.Onix1.AnalogIOVoltageRange>();
+            _analogIo.InputRange.Add(OpenEphys.Onix1.AnalogIOVoltageRange.TenVolts);
+            _analogIo.InputRange.Add(OpenEphys.Onix1.AnalogIOVoltageRange.TenVolts);
+            _analogIo.InputRange.Add(OpenEphys.Onix1.AnalogIOVoltageRange.TenVolts);
+            _analogIo.InputRange.Add(OpenEphys.Onix1.AnalogIOVoltageRange.TenVolts);
+            _analogIo.InputRange.Add(OpenEphys.Onix1.AnalogIOVoltageRange.TenVolts);
+            _analogIo.InputRange.Add(OpenEphys.Onix1.AnalogIOVoltageRange.TenVolts);
+            _analogIo.InputRange.Add(OpenEphys.Onix1.AnalogIOVoltageRange.TenVolts);
+            _analogIo.InputRange.Add(OpenEphys.Onix1.AnalogIOVoltageRange.TenVolts);
+            _analogIo.InputRange.Add(OpenEphys.Onix1.AnalogIOVoltageRange.TenVolts);
+            _analogIo.InputRange.Add(OpenEphys.Onix1.AnalogIOVoltageRange.TenVolts);
+            _analogIo.InputRange.Add(OpenEphys.Onix1.AnalogIOVoltageRange.TenVolts);
+            _analogIo.InputRange.Add(OpenEphys.Onix1.AnalogIOVoltageRange.TenVolts);
+            _analogIo.Direction = new System.Collections.Generic.List<OpenEphys.Onix1.AnalogIODirection>();
+            _analogIo.Direction.Add(OpenEphys.Onix1.AnalogIODirection.Input);
+            _analogIo.Direction.Add(OpenEphys.Onix1.AnalogIODirection.Input);
+            _analogIo.Direction.Add(OpenEphys.Onix1.AnalogIODirection.Input);
+            _analogIo.Direction.Add(OpenEphys.Onix1.AnalogIODirection.Input);
+            _analogIo.Direction.Add(OpenEphys.Onix1.AnalogIODirection.Input);
+            _analogIo.Direction.Add(OpenEphys.Onix1.AnalogIODirection.Input);
+            _analogIo.Direction.Add(OpenEphys.Onix1.AnalogIODirection.Input);
+            _analogIo.Direction.Add(OpenEphys.Onix1.AnalogIODirection.Input);
+            _analogIo.Direction.Add(OpenEphys.Onix1.AnalogIODirection.Input);
+            _analogIo.Direction.Add(OpenEphys.Onix1.AnalogIODirection.Input);
+            _analogIo.Direction.Add(OpenEphys.Onix1.AnalogIODirection.Input);
+            _analogIo.Direction.Add(OpenEphys.Onix1.AnalogIODirection.Input);
             _digitalIo = new DigitalIOConfiguration();
             _digitalIo.Enable = true;
             _digitalIo.DeadTime = 0D;
@@ -407,7 +457,7 @@ namespace Aeon.Ephys
     /// <summary>
     /// Represents the acquisition settings of the breakout board digital IO.
     /// </summary>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.10.0.0 (Newtonsoft.Json v13.0.0.0, YamlDotNet v16.0.0.0)")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.11.1.0 (Newtonsoft.Json v13.0.0.0, YamlDotNet v16.0.0.0)")]
     [System.ComponentModel.DescriptionAttribute("Represents the acquisition settings of the breakout board digital IO.")]
     [Bonsai.WorkflowElementCategoryAttribute(Bonsai.ElementCategory.Source)]
     [Bonsai.CombinatorAttribute(MethodName="Generate")]
@@ -849,7 +899,7 @@ namespace Aeon.Ephys
     /// <summary>
     /// Represents the acquisition settings of an Aeon ephys rig.
     /// </summary>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.10.0.0 (Newtonsoft.Json v13.0.0.0, YamlDotNet v16.0.0.0)")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.11.1.0 (Newtonsoft.Json v13.0.0.0, YamlDotNet v16.0.0.0)")]
     [System.ComponentModel.DescriptionAttribute("Represents the acquisition settings of an Aeon ephys rig.")]
     [Bonsai.WorkflowElementCategoryAttribute(Bonsai.ElementCategory.Source)]
     [Bonsai.CombinatorAttribute(MethodName="Generate")]
@@ -871,7 +921,33 @@ namespace Aeon.Ephys
             _breakoutBoard.Heartbeat = new HeartbeatConfiguration();
             _breakoutBoard.Heartbeat.BeatsPerSecond = 100;
             _breakoutBoard.AnalogIo = new AnalogIOConfiguration();
+            _breakoutBoard.AnalogIo.Direction = new System.Collections.Generic.List<OpenEphys.Onix1.AnalogIODirection>();
+            _breakoutBoard.AnalogIo.Direction.Add(OpenEphys.Onix1.AnalogIODirection.Input);
+            _breakoutBoard.AnalogIo.Direction.Add(OpenEphys.Onix1.AnalogIODirection.Input);
+            _breakoutBoard.AnalogIo.Direction.Add(OpenEphys.Onix1.AnalogIODirection.Input);
+            _breakoutBoard.AnalogIo.Direction.Add(OpenEphys.Onix1.AnalogIODirection.Input);
+            _breakoutBoard.AnalogIo.Direction.Add(OpenEphys.Onix1.AnalogIODirection.Input);
+            _breakoutBoard.AnalogIo.Direction.Add(OpenEphys.Onix1.AnalogIODirection.Input);
+            _breakoutBoard.AnalogIo.Direction.Add(OpenEphys.Onix1.AnalogIODirection.Input);
+            _breakoutBoard.AnalogIo.Direction.Add(OpenEphys.Onix1.AnalogIODirection.Input);
+            _breakoutBoard.AnalogIo.Direction.Add(OpenEphys.Onix1.AnalogIODirection.Input);
+            _breakoutBoard.AnalogIo.Direction.Add(OpenEphys.Onix1.AnalogIODirection.Input);
+            _breakoutBoard.AnalogIo.Direction.Add(OpenEphys.Onix1.AnalogIODirection.Input);
+            _breakoutBoard.AnalogIo.Direction.Add(OpenEphys.Onix1.AnalogIODirection.Input);
             _breakoutBoard.AnalogIo.Enable = true;
+            _breakoutBoard.AnalogIo.InputRange = new System.Collections.Generic.List<OpenEphys.Onix1.AnalogIOVoltageRange>();
+            _breakoutBoard.AnalogIo.InputRange.Add(OpenEphys.Onix1.AnalogIOVoltageRange.TenVolts);
+            _breakoutBoard.AnalogIo.InputRange.Add(OpenEphys.Onix1.AnalogIOVoltageRange.TenVolts);
+            _breakoutBoard.AnalogIo.InputRange.Add(OpenEphys.Onix1.AnalogIOVoltageRange.TenVolts);
+            _breakoutBoard.AnalogIo.InputRange.Add(OpenEphys.Onix1.AnalogIOVoltageRange.TenVolts);
+            _breakoutBoard.AnalogIo.InputRange.Add(OpenEphys.Onix1.AnalogIOVoltageRange.TenVolts);
+            _breakoutBoard.AnalogIo.InputRange.Add(OpenEphys.Onix1.AnalogIOVoltageRange.TenVolts);
+            _breakoutBoard.AnalogIo.InputRange.Add(OpenEphys.Onix1.AnalogIOVoltageRange.TenVolts);
+            _breakoutBoard.AnalogIo.InputRange.Add(OpenEphys.Onix1.AnalogIOVoltageRange.TenVolts);
+            _breakoutBoard.AnalogIo.InputRange.Add(OpenEphys.Onix1.AnalogIOVoltageRange.TenVolts);
+            _breakoutBoard.AnalogIo.InputRange.Add(OpenEphys.Onix1.AnalogIOVoltageRange.TenVolts);
+            _breakoutBoard.AnalogIo.InputRange.Add(OpenEphys.Onix1.AnalogIOVoltageRange.TenVolts);
+            _breakoutBoard.AnalogIo.InputRange.Add(OpenEphys.Onix1.AnalogIOVoltageRange.TenVolts);
             _breakoutBoard.DigitalIo = new DigitalIOConfiguration();
             _breakoutBoard.DigitalIo.DeadTime = 0D;
             _breakoutBoard.DigitalIo.Enable = true;
@@ -1009,7 +1085,7 @@ namespace Aeon.Ephys
     /// <summary>
     /// Represents the acquisition settings of the breakout board Harp synchronisation input.
     /// </summary>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.10.0.0 (Newtonsoft.Json v13.0.0.0, YamlDotNet v16.0.0.0)")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.11.1.0 (Newtonsoft.Json v13.0.0.0, YamlDotNet v16.0.0.0)")]
     [System.ComponentModel.DescriptionAttribute("Represents the acquisition settings of the breakout board Harp synchronisation in" +
         "put.")]
     [Bonsai.WorkflowElementCategoryAttribute(Bonsai.ElementCategory.Source)]
@@ -1105,7 +1181,7 @@ namespace Aeon.Ephys
     /// <summary>
     /// The headstage connected to the breakout board, selected by the type property.
     /// </summary>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.10.0.0 (Newtonsoft.Json v13.0.0.0, YamlDotNet v16.0.0.0)")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.11.1.0 (Newtonsoft.Json v13.0.0.0, YamlDotNet v16.0.0.0)")]
     [Newtonsoft.Json.JsonConverter(typeof(JsonInheritanceConverter), "type")]
     [YamlDiscriminator("type")]
     [JsonInheritanceAttribute("Headstage64Configuration", typeof(Headstage64Configuration))]
@@ -1429,7 +1505,7 @@ namespace Aeon.Ephys
     /// <summary>
     /// Represents the settings of the breakout board heartbeat.
     /// </summary>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.10.0.0 (Newtonsoft.Json v13.0.0.0, YamlDotNet v16.0.0.0)")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.11.1.0 (Newtonsoft.Json v13.0.0.0, YamlDotNet v16.0.0.0)")]
     [System.ComponentModel.DescriptionAttribute("Represents the settings of the breakout board heartbeat.")]
     [Bonsai.WorkflowElementCategoryAttribute(Bonsai.ElementCategory.Source)]
     [Bonsai.CombinatorAttribute(MethodName="Generate")]
@@ -1500,7 +1576,7 @@ namespace Aeon.Ephys
     /// <summary>
     /// Represents the surgery record of one implanted subject.
     /// </summary>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.10.0.0 (Newtonsoft.Json v13.0.0.0, YamlDotNet v16.0.0.0)")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.11.1.0 (Newtonsoft.Json v13.0.0.0, YamlDotNet v16.0.0.0)")]
     [System.ComponentModel.DescriptionAttribute("Represents the surgery record of one implanted subject.")]
     [Bonsai.WorkflowElementCategoryAttribute(Bonsai.ElementCategory.Source)]
     [Bonsai.CombinatorAttribute(MethodName="Generate")]
@@ -1594,7 +1670,7 @@ namespace Aeon.Ephys
     /// <summary>
     /// Represents the acquisition settings of the breakout board memory monitor.
     /// </summary>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.10.0.0 (Newtonsoft.Json v13.0.0.0, YamlDotNet v16.0.0.0)")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.11.1.0 (Newtonsoft.Json v13.0.0.0, YamlDotNet v16.0.0.0)")]
     [System.ComponentModel.DescriptionAttribute("Represents the acquisition settings of the breakout board memory monitor.")]
     [Bonsai.WorkflowElementCategoryAttribute(Bonsai.ElementCategory.Source)]
     [Bonsai.CombinatorAttribute(MethodName="Generate")]
@@ -1688,7 +1764,7 @@ namespace Aeon.Ephys
     /// <summary>
     /// Represents the acquisition settings of a beta Neuropixels 2.0 probe.
     /// </summary>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.10.0.0 (Newtonsoft.Json v13.0.0.0, YamlDotNet v16.0.0.0)")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.11.1.0 (Newtonsoft.Json v13.0.0.0, YamlDotNet v16.0.0.0)")]
     [System.ComponentModel.DescriptionAttribute("Represents the acquisition settings of a beta Neuropixels 2.0 probe.")]
     [Bonsai.WorkflowElementCategoryAttribute(Bonsai.ElementCategory.Source)]
     [Bonsai.CombinatorAttribute(MethodName="Generate")]
@@ -1809,7 +1885,7 @@ namespace Aeon.Ephys
     /// <summary>
     /// Represents the electrode settings of a Neuropixels 2.0 quad-shank probe.
     /// </summary>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.10.0.0 (Newtonsoft.Json v13.0.0.0, YamlDotNet v16.0.0.0)")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.11.1.0 (Newtonsoft.Json v13.0.0.0, YamlDotNet v16.0.0.0)")]
     [System.ComponentModel.DescriptionAttribute("Represents the electrode settings of a Neuropixels 2.0 quad-shank probe.")]
     [Bonsai.WorkflowElementCategoryAttribute(Bonsai.ElementCategory.Source)]
     [Bonsai.CombinatorAttribute(MethodName="Generate")]
@@ -1928,7 +2004,7 @@ namespace Aeon.Ephys
     /// <summary>
     /// Represents the acquisition settings of an ONIX beta NeuropixelsV2e headstage.
     /// </summary>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.10.0.0 (Newtonsoft.Json v13.0.0.0, YamlDotNet v16.0.0.0)")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.11.1.0 (Newtonsoft.Json v13.0.0.0, YamlDotNet v16.0.0.0)")]
     [System.ComponentModel.DescriptionAttribute("Represents the acquisition settings of an ONIX beta NeuropixelsV2e headstage.")]
     [Bonsai.WorkflowElementCategoryAttribute(Bonsai.ElementCategory.Source)]
     [Bonsai.CombinatorAttribute(MethodName="Generate")]
@@ -1975,6 +2051,9 @@ namespace Aeon.Ephys
             _bno055 = new PolledBno055Configuration();
             _bno055.Enable = true;
             _bno055.AxisMap = OpenEphys.Onix1.Bno055AxisMap.YZX;
+            _bno055.AxisSign = new System.Collections.Generic.List<OpenEphys.Onix1.Bno055AxisSign>();
+            _bno055.AxisSign.Add(OpenEphys.Onix1.Bno055AxisSign.MirrorY);
+            _bno055.AxisSign.Add(OpenEphys.Onix1.Bno055AxisSign.MirrorX);
             _bufferSize = 3000;
         }
     
@@ -2173,7 +2252,7 @@ namespace Aeon.Ephys
     /// <summary>
     /// Represents the acquisition settings of an ONIX NeuropixelsV2e headstage.
     /// </summary>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.10.0.0 (Newtonsoft.Json v13.0.0.0, YamlDotNet v16.0.0.0)")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.11.1.0 (Newtonsoft.Json v13.0.0.0, YamlDotNet v16.0.0.0)")]
     [System.ComponentModel.DescriptionAttribute("Represents the acquisition settings of an ONIX NeuropixelsV2e headstage.")]
     [Bonsai.WorkflowElementCategoryAttribute(Bonsai.ElementCategory.Source)]
     [Bonsai.CombinatorAttribute(MethodName="Generate")]
@@ -2215,6 +2294,9 @@ namespace Aeon.Ephys
             _bno055 = new PolledBno055Configuration();
             _bno055.Enable = true;
             _bno055.AxisMap = OpenEphys.Onix1.Bno055AxisMap.YZX;
+            _bno055.AxisSign = new System.Collections.Generic.List<OpenEphys.Onix1.Bno055AxisSign>();
+            _bno055.AxisSign.Add(OpenEphys.Onix1.Bno055AxisSign.MirrorY);
+            _bno055.AxisSign.Add(OpenEphys.Onix1.Bno055AxisSign.MirrorX);
             _bufferSize = 3000;
         }
     
@@ -2393,7 +2475,7 @@ namespace Aeon.Ephys
     /// <summary>
     /// Represents the acquisition settings of a Neuropixels 2.0 probe.
     /// </summary>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.10.0.0 (Newtonsoft.Json v13.0.0.0, YamlDotNet v16.0.0.0)")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.11.1.0 (Newtonsoft.Json v13.0.0.0, YamlDotNet v16.0.0.0)")]
     [System.ComponentModel.DescriptionAttribute("Represents the acquisition settings of a Neuropixels 2.0 probe.")]
     [Bonsai.WorkflowElementCategoryAttribute(Bonsai.ElementCategory.Source)]
     [Bonsai.CombinatorAttribute(MethodName="Generate")]
@@ -2769,7 +2851,7 @@ namespace Aeon.Ephys
     /// <summary>
     /// Represents the settings of the breakout board output clock.
     /// </summary>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.10.0.0 (Newtonsoft.Json v13.0.0.0, YamlDotNet v16.0.0.0)")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.11.1.0 (Newtonsoft.Json v13.0.0.0, YamlDotNet v16.0.0.0)")]
     [System.ComponentModel.DescriptionAttribute("Represents the settings of the breakout board output clock.")]
     [Bonsai.WorkflowElementCategoryAttribute(Bonsai.ElementCategory.Source)]
     [Bonsai.CombinatorAttribute(MethodName="Generate")]
@@ -2910,7 +2992,7 @@ namespace Aeon.Ephys
     /// <summary>
     /// Represents the acquisition settings of a polled BNO055 inertial measurement unit.
     /// </summary>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.10.0.0 (Newtonsoft.Json v13.0.0.0, YamlDotNet v16.0.0.0)")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.11.1.0 (Newtonsoft.Json v13.0.0.0, YamlDotNet v16.0.0.0)")]
     [System.ComponentModel.DescriptionAttribute("Represents the acquisition settings of a polled BNO055 inertial measurement unit." +
         "")]
     [Bonsai.WorkflowElementCategoryAttribute(Bonsai.ElementCategory.Source)]
@@ -2929,6 +3011,8 @@ namespace Aeon.Ephys
             _enable = true;
             _axisMap = OpenEphys.Onix1.Bno055AxisMap.YZX;
             _axisSign = new System.Collections.Generic.List<OpenEphys.Onix1.Bno055AxisSign>();
+            _axisSign.Add(OpenEphys.Onix1.Bno055AxisSign.MirrorY);
+            _axisSign.Add(OpenEphys.Onix1.Bno055AxisSign.MirrorX);
         }
     
         protected PolledBno055Configuration(PolledBno055Configuration other)
@@ -2979,7 +3063,7 @@ namespace Aeon.Ephys
         /// The axes inverted to compensate for the mounting orientation of the unit.
         /// </summary>
         [System.Xml.Serialization.XmlIgnoreAttribute()]
-        [Newtonsoft.Json.JsonPropertyAttribute("axisSign")]
+        [Newtonsoft.Json.JsonPropertyAttribute("axisSign", ObjectCreationHandling=Newtonsoft.Json.ObjectCreationHandling.Replace)]
         [YamlDotNet.Serialization.YamlMemberAttribute(Alias="axisSign")]
         [System.ComponentModel.DescriptionAttribute("The axes inverted to compensate for the mounting orientation of the unit.")]
         public System.Collections.Generic.List<OpenEphys.Onix1.Bno055AxisSign> AxisSign
@@ -3100,7 +3184,7 @@ namespace Aeon.Ephys
     /// <summary>
     /// Represents one probe insertion, as recorded at surgery.
     /// </summary>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.10.0.0 (Newtonsoft.Json v13.0.0.0, YamlDotNet v16.0.0.0)")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.11.1.0 (Newtonsoft.Json v13.0.0.0, YamlDotNet v16.0.0.0)")]
     [System.ComponentModel.DescriptionAttribute("Represents one probe insertion, as recorded at surgery.")]
     [Bonsai.WorkflowElementCategoryAttribute(Bonsai.ElementCategory.Source)]
     [Bonsai.CombinatorAttribute(MethodName="Generate")]
@@ -3634,7 +3718,7 @@ namespace Aeon.Ephys
         }
     }
 
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.10.0.0 (Newtonsoft.Json v13.0.0.0, YamlDotNet v16.0.0.0)")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.11.1.0 (Newtonsoft.Json v13.0.0.0, YamlDotNet v16.0.0.0)")]
     [System.ComponentModel.DefaultPropertyAttribute("Type")]
     [Bonsai.WorkflowElementCategoryAttribute(Bonsai.ElementCategory.Combinator)]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(Bonsai.Expressions.TypeMapping<Headstage64Configuration>))]
@@ -3904,7 +3988,7 @@ namespace Aeon.Ephys
     }
 
 
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.10.0.0 (Newtonsoft.Json v13.0.0.0, YamlDotNet v16.0.0.0)")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.11.1.0 (Newtonsoft.Json v13.0.0.0, YamlDotNet v16.0.0.0)")]
     [System.AttributeUsageAttribute((System.AttributeTargets.Class | System.AttributeTargets.Interface))]
     public class YamlDiscriminatorAttribute : System.Attribute
     {
@@ -3919,7 +4003,7 @@ namespace Aeon.Ephys
     }
 
 
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.10.0.0 (Newtonsoft.Json v13.0.0.0, YamlDotNet v16.0.0.0)")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.11.1.0 (Newtonsoft.Json v13.0.0.0, YamlDotNet v16.0.0.0)")]
     public class YamlDiscriminatorTypeInspector : YamlDotNet.Serialization.TypeInspectors.ReflectionTypeInspector
     {
     
