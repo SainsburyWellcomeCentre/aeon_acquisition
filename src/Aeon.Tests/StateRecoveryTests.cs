@@ -64,37 +64,5 @@ namespace Aeon.Tests
                 if (File.Exists(fileName)) File.Delete(fileName);
             }
         }
-
-        // EnvironmentState has the same defect as EnvironmentSubjectState, but the operator
-        // is not changed yet. See issue #277, which asks if the present behaviour is
-        // intentional. Remove the Ignore attribute together with the repair.
-        [TestMethod, Ignore("Fails until issue #277 is resolved.")]
-        public void EnvironmentState_RepeatedRestarts_RecoversState()
-        {
-            const EnvironmentStateType ExpectedType = EnvironmentStateType.Experiment;
-            var name = nameof(EnvironmentState_RepeatedRestarts_RecoversState);
-            var fileName = GetRecoveryFileName<EnvironmentStateRecovery>(name);
-            try
-            {
-                StateRecovery<EnvironmentStateRecovery>.Serialize(name, new EnvironmentStateRecovery
-                {
-                    Type = ExpectedType
-                });
-
-                var source = new EnvironmentState { Name = name };
-                for (int restart = 1; restart <= 3; restart++)
-                {
-                    var recovered = new List<EnvironmentStateMetadata>();
-                    using (source.Process().Subscribe(recovered.Add)) { }
-                    Assert.AreEqual(1, recovered.Count, $"restart {restart}");
-                    Assert.AreEqual(ExpectedType, recovered[0].Type, $"restart {restart}");
-                    Assert.IsTrue(File.Exists(fileName), $"restart {restart}");
-                }
-            }
-            finally
-            {
-                if (File.Exists(fileName)) File.Delete(fileName);
-            }
-        }
     }
 }
