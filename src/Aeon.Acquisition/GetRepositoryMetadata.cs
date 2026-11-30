@@ -1,7 +1,6 @@
 using Bonsai;
 using System;
 using System.ComponentModel;
-using System.Linq;
 using System.Reactive.Linq;
 using LibGit2Sharp;
 
@@ -28,10 +27,8 @@ namespace Aeon.Acquisition
                     throw new InvalidOperationException("The repository has no remote named 'origin'.");
                 }
 
-                var branch = value.Info.IsHeadDetached ? null : value.Head.FriendlyName;
-                var tag = value.Tags.FirstOrDefault(t => t.Target == tip);
                 var isClean = !value.RetrieveStatus().IsDirty;
-                return new RepositoryMetadata(tip.Sha, remote.Url, branch, tag?.FriendlyName, isClean);
+                return new RepositoryMetadata(tip.Sha, remote.Url, isClean);
             });
         }
     }

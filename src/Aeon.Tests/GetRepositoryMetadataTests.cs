@@ -56,46 +56,34 @@ namespace Aeon.Tests
         }
 
         [TestMethod]
-        public void Process_UntaggedCleanTip_ReturnsCleanWithoutTag()
+        public void Process_CleanTip_ReturnsCommitUrlAndClean()
         {
+            string tipSha;
+            using (var repo = new Repository(repositoryPath))
+            {
+                tipSha = repo.Head.Tip.Sha;
+            }
+
             var metadata = Process();
-            Assert.IsNull(metadata.Tag);
+            Assert.AreEqual(tipSha, metadata.Commit);
+            Assert.AreEqual("https://example.invalid/repository.git", metadata.Url);
             Assert.IsTrue(metadata.IsClean);
         }
 
         [TestMethod]
-        public void Process_CheckedOutBranch_ReturnsBranchName()
+        public void Process_IgnoredFile_ReturnsClean()
         {
+            // Experiment configuration files are kept out of the repository with an
+            // ignore rule, so an ignored file must not count as an uncommitted change.
             using (var repo = new Repository(repositoryPath))
             {
-                Commands.Checkout(repo, repo.CreateBranch("experiment"));
+                File.WriteAllText(Path.Combine(repositoryPath, ".gitignore"), "*.local.yml");
+                Commands.Stage(repo, ".gitignore");
+                repo.Commit("Ignore local configuration", Identity, Identity);
             }
 
-            Assert.AreEqual("experiment", Process().Branch);
-        }
-
-        [TestMethod]
-        public void Process_DetachedHead_ReturnsNoBranch()
-        {
-            using (var repo = new Repository(repositoryPath))
-            {
-                Commands.Checkout(repo, repo.Head.Tip);
-            }
-
-            Assert.IsNull(Process().Branch);
-        }
-
-        [TestMethod]
-        public void Process_AnnotatedTagAtTip_ReturnsTagName()
-        {
-            // An annotated tag points to a tag object rather than to the commit,
-            // so the tag must still be matched to the tip it annotates.
-            using (var repo = new Repository(repositoryPath))
-            {
-                repo.ApplyTag("experiment.1", Identity, "Annotated tag");
-            }
-
-            Assert.AreEqual("experiment.1", Process().Tag);
+            File.WriteAllText(Path.Combine(repositoryPath, "experiment.local.yml"), "experimentName: social01");
+            Assert.IsTrue(Process().IsClean);
         }
 
         [TestMethod]

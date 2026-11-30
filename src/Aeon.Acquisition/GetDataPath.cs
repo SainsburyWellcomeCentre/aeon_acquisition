@@ -1,10 +1,8 @@
 ﻿using System;
 using System.ComponentModel;
 using System.IO;
-using System.Linq;
 using System.Reactive.Linq;
 using Bonsai;
-using LibGit2Sharp;
 
 namespace Aeon.Acquisition
 {
@@ -21,29 +19,30 @@ namespace Aeon.Acquisition
         [Editor("Bonsai.Design.FolderNameEditor, Bonsai.Design", DesignTypes.UITypeEditor)]
         public string FallbackPath { get; set; }
 
-        public IObservable<string> Process(IObservable<IRepository> source)
+        [Description("The name of the experiment folder in the clean data directory. If no name is specified, data is saved in the fallback data directory.")]
+        public string ExperimentName { get; set; }
+
+        public IObservable<string> Process(IObservable<RepositoryMetadata> source)
         {
-            return source.Select(repo =>
+            return source.Select(metadata =>
             {
-                var status = repo.RetrieveStatus();
-                var untrackedChanges = status.Untracked.Any();
-                if (!(status.IsDirty || untrackedChanges) &&
-                    repo.Tags.FirstOrDefault(r => r.Target == repo.Head.Tip) is Tag tag)
+                var experimentName = ExperimentName;
+                var hasExperimentName = !string.IsNullOrWhiteSpace(experimentName);
+                if (hasExperimentName &&
+                    (experimentName.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0 ||
+                     experimentName == "." || experimentName == ".."))
                 {
-                    var name = tag.FriendlyName;
-                    var lastDot = name.LastIndexOf('.');
-                    if (lastDot >= 0) name = name.Substring(0, lastDot);
-                    return Path.Combine(DataPath, name);
+                    throw new InvalidOperationException($"The experiment name '{experimentName}' is not a valid folder name.");
                 }
-                else
+
+                if (hasExperimentName && metadata.IsClean)
                 {
-                    var commitSha = repo.Head.Tip.Sha;
-                    var shortSha = commitSha.Substring(0, 7);
-                    var name = repo.Info.IsHeadDetached
-                        ? $"detached-{shortSha}"
-                        : $"{repo.Head.FriendlyName}-{shortSha}";
-                    return Path.Combine(FallbackPath, name);
+                    return Path.Combine(DataPath, experimentName);
                 }
+
+                var shortSha = metadata.Commit.Substring(0, 7);
+                var name = hasExperimentName ? $"{experimentName}-{shortSha}" : shortSha;
+                return Path.Combine(FallbackPath, name);
             });
         }
     }
