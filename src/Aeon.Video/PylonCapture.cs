@@ -4,7 +4,6 @@ using System.ComponentModel;
 using System.Linq;
 using System.Reactive.Linq;
 using Bonsai.Harp;
-using Basler.Pylon;
 
 namespace Aeon.Video
 {
@@ -17,8 +16,8 @@ namespace Aeon.Video
             return frames
                 .Select(frame => new VideoDataFrame(
                     frame.Image,
-                    frame.GrabResult.ChunkData[PLChunkData.ChunkCounterValue].GetValue(),
-                    frame.GrabResult.ChunkData[PLChunkData.ChunkTimestamp].GetValue()))
+                    frame.ChunkData.CounterValue,
+                    frame.ChunkData.Timestamp))
                 .FillGaps(frame => frame.ChunkData.FrameID, (previous, current) => (int)(current - previous - 1))
                 .Zip(source, (frame, payload) => Timestamped.Create(frame, payload.Seconds))
                 .Where(timestamped => timestamped.Value != null);

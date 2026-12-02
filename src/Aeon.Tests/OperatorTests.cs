@@ -24,6 +24,7 @@ namespace Aeon.Tests
             var ephys = Assembly.Load("Aeon.Ephys");
             var commutation = Assembly.Load("Aeon.Tether.Commutation");
             var translation = typeof(OptimalDrivePosition).Assembly;
+            var video = typeof(VideoDataFrame).Assembly;
             AssertWorkflow.CanLoadEmbeddedResources(acquisition);
             AssertWorkflow.CanLoadEmbeddedResources(environment);
             AssertWorkflow.CanLoadEmbeddedResources(foraging);
@@ -32,12 +33,6 @@ namespace Aeon.Tests
             AssertWorkflow.CanLoadEmbeddedResources(ephys);
             AssertWorkflow.CanLoadEmbeddedResources(commutation);
             AssertWorkflow.CanLoadEmbeddedResources(translation);
-        }
-
-        [TestMethod, TestCategory("DriverDependent")]
-        public void Load_DriverDependentWorkflows()
-        {
-            var video = typeof(VideoDataFrame).Assembly;
             AssertWorkflow.CanLoadEmbeddedResources(video);
         }
     }

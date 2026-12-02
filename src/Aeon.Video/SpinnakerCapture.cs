@@ -26,8 +26,9 @@ namespace Aeon.Video
         [Description("The size of the binning area of the sensor, e.g. a binning size of 2 specifies a 2x2 binning region.")]
         public int Binning { get; set; }
 
-        protected override void Configure(IManagedCamera camera)
+        protected override void Configure(Bonsai.Spinnaker.SpinnakerCameraHandle handle)
         {
+            var camera = handle.GetManagedCamera();
             try { camera.AcquisitionStop.Execute(); }
             catch { }
             camera.BinningSelector.Value = BinningSelectorEnums.All.ToString();
@@ -47,7 +48,7 @@ namespace Aeon.Video
             camera.DeviceLinkThroughputLimit.Value = camera.DeviceLinkThroughputLimit.Max;
             camera.GainAuto.Value = GainAutoEnums.Off.ToString();
             camera.Gain.Value = Gain;
-            base.Configure(camera);
+            base.Configure(handle);
         }
 
         public IObservable<Timestamped<VideoDataFrame>> Generate<TPayload>(IObservable<Timestamped<TPayload>> source)
