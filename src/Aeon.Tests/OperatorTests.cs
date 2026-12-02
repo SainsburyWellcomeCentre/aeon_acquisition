@@ -6,6 +6,7 @@ using Aeon.Tether.Translation;
 using Aeon.Video;
 using Aeon.Vision;
 using Aeon.Vision.Sleap;
+using Bonsai.Expressions;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System.Reflection;
 
@@ -44,7 +45,18 @@ namespace Aeon.Tests
             AssertWorkflow.CanBuildEmbeddedResource(ephys, "Aeon.Ephys.EphysAcquisition.bonsai");
         }
 
-        [TestMethod, TestCategory("DriverDependent")]
+        [TestMethod]
+        public void Build_EphysMonitor()
+        {
+            // The monitor subscribes to subjects declared by EphysAcquisition, so the test
+            // includes both side by side, as a rig workflow would include them.
+            var workflow = new ExpressionBuilderGraph();
+            workflow.Add(new IncludeWorkflowBuilder { Path = "Aeon.Ephys:EphysAcquisition.bonsai" });
+            workflow.Add(new IncludeWorkflowBuilder { Path = "Aeon.Ephys:EphysMonitor.bonsai" });
+            Assert.IsNotNull(workflow.Build());
+        }
+
+        [TestMethod, TestCategory("PlatformDependent")]
         public void Load_DriverDependentWorkflows()
         {
             var video = typeof(VideoDataFrame).Assembly;
