@@ -56,7 +56,7 @@ namespace Aeon.Tests
             Assert.IsNotNull(workflow.Build());
         }
 
-        [TestMethod, TestCategory("DriverDependent")]
+        [TestMethod, TestCategory("PlatformDependent")]
         public void Load_DriverDependentWorkflows()
         {
             var video = typeof(VideoDataFrame).Assembly;

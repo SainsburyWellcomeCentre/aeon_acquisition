@@ -42,7 +42,7 @@ jobs:
           - name: Linux x64
             os: ubuntu-22.04
             rid: linux-x64
-            test-filter: --filter TestCategory!=DriverDependent
+            test-filter: --filter TestCategory!=PlatformDependent
         configuration: ['debug', 'release']
         include:
           - platform:
