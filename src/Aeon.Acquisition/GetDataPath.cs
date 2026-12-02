@@ -1,6 +1,7 @@
 ﻿using System;
 using System.ComponentModel;
 using System.IO;
+using System.Linq;
 using System.Reactive.Linq;
 using Bonsai;
 
@@ -28,11 +29,11 @@ namespace Aeon.Acquisition
             {
                 var experimentName = ExperimentName;
                 var hasExperimentName = !string.IsNullOrWhiteSpace(experimentName);
-                if (hasExperimentName &&
-                    (experimentName.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0 ||
-                     experimentName == "." || experimentName == ".."))
+                if (hasExperimentName && !IsSingleFolderName(experimentName))
                 {
-                    throw new InvalidOperationException($"The experiment name '{experimentName}' is not a valid folder name.");
+                    throw new InvalidOperationException(
+                        $"The experiment name '{experimentName}' must be a single folder name, with no path separators, " +
+                        "no leading or trailing spaces, and no trailing dot.");
                 }
 
                 if (hasExperimentName && metadata.IsClean)
@@ -44,6 +45,16 @@ namespace Aeon.Acquisition
                 var name = hasExperimentName ? $"{experimentName}-{shortSha}" : shortSha;
                 return Path.Combine(FallbackPath, name);
             });
+        }
+
+        static bool IsSingleFolderName(string name)
+        {
+            var invalidChars = Path.GetInvalidFileNameChars()
+                .Concat(new[] { '/', '\\', ':' })
+                .ToArray();
+            return name.IndexOfAny(invalidChars) < 0 &&
+                name.Trim() == name &&
+                !name.EndsWith(".");
         }
     }
 }

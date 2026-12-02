@@ -29,13 +29,13 @@ namespace Aeon.Tests
         [TestMethod]
         public void Process_CleanWithExperimentName_ReturnsExperimentFolder()
         {
-            Assert.AreEqual(Path.Combine(DataPath, "social01"), Process("social01", isClean: true));
+            Assert.AreEqual(Path.Combine(DataPath, "experiment01"), Process("experiment01", isClean: true));
         }
 
         [TestMethod]
         public void Process_DirtyWithExperimentName_ReturnsNamedFallbackFolder()
         {
-            Assert.AreEqual(Path.Combine(FallbackPath, "social01-0123456"), Process("social01", isClean: false));
+            Assert.AreEqual(Path.Combine(FallbackPath, "experiment01-0123456"), Process("experiment01", isClean: false));
         }
 
         [TestMethod]
@@ -47,15 +47,30 @@ namespace Aeon.Tests
         }
 
         [TestMethod]
-        public void Process_ExperimentNameWithSeparator_ThrowsInvalidOperation()
+        [DataRow(".")]
+        [DataRow("..")]
+        [DataRow("...")]
+        [DataRow(".. ")]
+        [DataRow("experiment01/test")]
+        [DataRow("experiment01\\test")]
+        [DataRow("C:experiment01")]
+        [DataRow("experiment01.")]
+        [DataRow(" experiment01")]
+        [DataRow("experiment01 ")]
+        public void Process_ExperimentNameNotSingleFolder_ThrowsInvalidOperation(string experimentName)
         {
-            Assert.ThrowsExactly<InvalidOperationException>(() => Process("social01/test", isClean: true));
+            // Each name would either leave the clean data directory, or be changed by Windows
+            // when the folder is created, so it must be rejected on every platform.
+            Assert.ThrowsExactly<InvalidOperationException>(() => Process(experimentName, isClean: true));
         }
 
         [TestMethod]
-        public void Process_ExperimentNameParentFolder_ThrowsInvalidOperation()
+        [DataRow("experiment01")]
+        [DataRow("experiment.01")]
+        [DataRow("experiment 01")]
+        public void Process_ExperimentNameSingleFolder_ReturnsExperimentFolder(string experimentName)
         {
-            Assert.ThrowsExactly<InvalidOperationException>(() => Process("..", isClean: true));
+            Assert.AreEqual(Path.Combine(DataPath, experimentName), Process(experimentName, isClean: true));
         }
     }
 }
