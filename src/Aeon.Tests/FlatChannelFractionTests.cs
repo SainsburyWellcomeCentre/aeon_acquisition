@@ -6,9 +6,9 @@ using OpenCV.Net;
 
 namespace Aeon.Tests
 {
-    // The OpenCV native library ships in a Windows runtime package. These tests run only
-    // where the Linux build filters driver-dependent tests out.
-    [TestClass, TestCategory("DriverDependent")]
+    // The OpenCV native library ships only in a Windows runtime package, so the Linux build
+    // filters these platform-dependent tests out.
+    [TestClass, TestCategory("PlatformDependent")]
     public class FlatChannelFractionTests
     {
         const int Samples = 100;
