@@ -46,13 +46,13 @@ namespace Aeon.Tests
         }
 
         [TestMethod]
-        public void Build_EphysWatchdog()
+        public void Build_EphysMonitor()
         {
-            // The watchdog subscribes only to subjects EphysAcquisition declares. The two
-            // includes side by side build as a rig workflow would include them.
+            // The monitor subscribes to subjects declared by EphysAcquisition, so the test
+            // includes both side by side, as a rig workflow would include them.
             var workflow = new ExpressionBuilderGraph();
             workflow.Add(new IncludeWorkflowBuilder { Path = "Aeon.Ephys:EphysAcquisition.bonsai" });
-            workflow.Add(new IncludeWorkflowBuilder { Path = "Aeon.Ephys:EphysWatchdog.bonsai" });
+            workflow.Add(new IncludeWorkflowBuilder { Path = "Aeon.Ephys:EphysMonitor.bonsai" });
             Assert.IsNotNull(workflow.Build());
         }
 

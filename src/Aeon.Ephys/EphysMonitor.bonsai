@@ -6,7 +6,7 @@
                  xmlns:sys="clr-namespace:System;assembly=mscorlib"
                  xmlns:aeon-ephys="clr-namespace:Aeon.Ephys;assembly=Aeon.Ephys"
                  xmlns="https://bonsai-rx.org/2018/workflow">
-  <Description>Watches the streams published by EphysAcquisition and publishes a timestamped alert message into EphysAlertMessages when a stream stops, an enabled probe stops or goes flat, the Harp sync never starts, or the ONIX buffer fills past a threshold.</Description>
+  <Description>Publishes alert messages into EphysAlertMessages when any stream published by EphysAcquisition stops or degrades.</Description>
   <Workflow>
     <Nodes>
       <Expression xsi:type="GroupWorkflow">
@@ -21,7 +21,7 @@
         </Workflow>
       </Expression>
       <Expression xsi:type="ExternalizedMapping">
-        <Property Name="DueTime" DisplayName="PresenceTimeout" Description="The time without data from the sync input, the orientation sensor or the memory monitor before the stream is reported as stopped." />
+        <Property Name="DueTime" DisplayName="PresenceTimeout" Description="The time without data from the sync input, the orientation sensor, or the memory monitor before the stream is reported as stopped." />
       </Expression>
       <Expression xsi:type="IncludeWorkflow" Path="Aeon.Ephys:StreamTimeout.bonsai">
         <StreamEvents>HeadstageBno055</StreamEvents>
@@ -117,7 +117,7 @@
         <Selector>AmplifierData</Selector>
       </Expression>
       <Expression xsi:type="ExternalizedMapping">
-        <Property Name="Interval" DisplayName="FlatChannelDetectionInterval" Description="How often a probe data frame is checked for flat channels." />
+        <Property Name="Interval" DisplayName="FlatChannelDetectionInterval" Description="The interval between checks of a probe data frame for flat channels." />
       </Expression>
       <Expression xsi:type="Combinator">
         <Combinator xsi:type="rx:SampleInterval">
@@ -160,7 +160,7 @@
         </Workflow>
       </Expression>
       <Expression xsi:type="ExternalizedMapping">
-        <Property Name="DueTime" DisplayName="FlatlineTimeout" Description="The time an enabled probe may stay flat before it is reported." />
+        <Property Name="DueTime" DisplayName="FlatlineTimeout" Description="The time an enabled probe may stay flat before a flatline is reported." />
       </Expression>
       <Expression xsi:type="IncludeWorkflow" Path="Aeon.Acquisition:TimeoutNotification.bonsai">
         <DueTime>PT30S</DueTime>
@@ -316,7 +316,7 @@
         <Combinator xsi:type="rx:Merge" />
       </Expression>
       <Expression xsi:type="ExternalizedMapping">
-        <Property Name="DueTime" DisplayName="ArmingDelay" Description="The delay after start before the stream timeouts are armed." />
+        <Property Name="DueTime" DisplayName="ArmingDelay" Description="The delay after acquisition starts before the stream timeouts are armed." />
       </Expression>
       <Expression xsi:type="Combinator">
         <Combinator xsi:type="rx:DelaySubscription">
@@ -350,7 +350,7 @@
         <Selector>PercentUsed</Selector>
       </Expression>
       <Expression xsi:type="ExternalizedMapping">
-        <Property Name="Value" DisplayName="MemoryThreshold" Description="The percentage of the ONIX hardware buffer in use above which an alert is sent, once per crossing." />
+        <Property Name="Value" DisplayName="MemoryThreshold" Description="The percentage of the ONIX hardware buffer in use above which an alert is sent." />
       </Expression>
       <Expression xsi:type="GreaterThan">
         <Operand xsi:type="DoubleProperty">
@@ -404,7 +404,7 @@
         </Combinator>
       </Expression>
       <Expression xsi:type="ExternalizedMapping">
-        <Property Name="DueTime" DisplayName="StartupSyncTimeout" Description="The time after start within which the first Harp sync event must arrive." />
+        <Property Name="DueTime" DisplayName="StartupSyncTimeout" Description="The time allowed for the first Harp sync event to arrive after acquisition starts." />
       </Expression>
       <Expression xsi:type="IncludeWorkflow" Path="Aeon.Acquisition:TimeoutNotification.bonsai">
         <DueTime>PT1M</DueTime>
