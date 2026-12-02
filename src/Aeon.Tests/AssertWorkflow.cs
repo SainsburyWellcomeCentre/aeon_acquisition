@@ -4,7 +4,6 @@ using System.Reflection;
 using System.IO;
 using Bonsai.Expressions;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Aeon.Video;
 using System;
 
 namespace Aeon.Tests
@@ -57,17 +56,10 @@ namespace Aeon.Tests
                                 $"Binary operator operand is unknown: {valueType}. Embedded workflow: {name}.");
                         }
 
-                        if (workflowElement.GetType().Name != nameof(SpinnakerCapture) &&
-                            workflowElement.GetType().Name != nameof(PylonCapture) &&
-#pragma warning disable CS0612 // Type or member is obsolete
-                            workflowElement.GetType().Name != nameof(AeonCapture))
-#pragma warning restore CS0612 // Type or member is obsolete
-                        {
-                            Assert.IsNotInstanceOfType(
-                                workflowElement,
-                                typeof(UnknownTypeBuilder),
-                                $"Embedded workflow: {name}.");
-                        }
+                        Assert.IsNotInstanceOfType(
+                            workflowElement,
+                            typeof(UnknownTypeBuilder),
+                            $"Embedded workflow: {name}.");
                         return builder;
                     }, recurse: true);
                 }
