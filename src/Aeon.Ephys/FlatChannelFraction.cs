@@ -16,10 +16,10 @@ namespace Aeon.Ephys
     public class FlatChannelFraction
     {
         /// <summary>
-        /// Gets or sets the standard deviation at or below which a single channel is
-        /// considered flat. Zero detects only channels which are completely constant.
+        /// Gets or sets the standard deviation at or below which a channel is considered
+        /// flat. Zero detects only constant channels.
         /// </summary>
-        [Description("The standard deviation at or below which a single channel is considered flat. Zero detects only channels which are completely constant.")]
+        [Description("The standard deviation at or below which a channel is considered flat. Zero detects only constant channels.")]
         public double MinimumStandardDeviation { get; set; }
 
         /// <summary>
