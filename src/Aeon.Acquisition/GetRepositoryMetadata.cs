@@ -27,7 +27,8 @@ namespace Aeon.Acquisition
                     throw new InvalidOperationException("The repository has no remote named 'origin'.");
                 }
 
-                return new RepositoryMetadata(tip.Sha, remote.Url);
+                var isClean = !value.RetrieveStatus().IsDirty;
+                return new RepositoryMetadata(tip.Sha, remote.Url, isClean);
             });
         }
     }
