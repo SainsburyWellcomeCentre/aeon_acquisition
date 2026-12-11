@@ -92,12 +92,10 @@ namespace Aeon.Tests
             var configuration = new BreakoutBoardConfiguration();
             configuration.Heartbeat.BeatsPerSecond = 25;
             configuration.AnalogIo.Enable = false;
-            // The generated constructors start every list empty, so the lists are built as
-            // a YAML file listing all twelve channels would populate them.
-            configuration.AnalogIo.InputRange.AddRange(
-                Enumerable.Repeat(AnalogIOVoltageRange.TenVolts, 12));
+            // Each list is replaced with exactly twelve channels, as a YAML file would set it.
+            configuration.AnalogIo.InputRange = Enumerable.Repeat(AnalogIOVoltageRange.TenVolts, 12).ToList();
             configuration.AnalogIo.InputRange[3] = AnalogIOVoltageRange.FiveVolts;
-            configuration.AnalogIo.Direction.AddRange(Enumerable.Repeat(AnalogIODirection.Input, 12));
+            configuration.AnalogIo.Direction = Enumerable.Repeat(AnalogIODirection.Input, 12).ToList();
             configuration.AnalogIo.Direction[11] = AnalogIODirection.Output;
             configuration.DigitalIo.DeadTime = 4.5;
             configuration.DigitalIo.SampleRate = 1000;
