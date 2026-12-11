@@ -103,6 +103,47 @@ namespace Aeon.Tests
         }
 
         [TestMethod]
+        public void YamlChannelListsReplaceDefaults()
+        {
+            // The generated constructors fill each analog list with twelve defaults. A file
+            // listing all twelve channels must replace those entries rather than add to them.
+            var yaml = string.Join("\n",
+                "subject: BA-12345",
+                "headstage:",
+                "  type: Headstage64Configuration",
+                "breakoutBoard:",
+                "  analogIo:",
+                "    inputRange: [FiveVolts, TwoPointFiveVolts, FiveVolts, FiveVolts,",
+                "      TwoPointFiveVolts, TwoPointFiveVolts, FiveVolts, TwoPointFiveVolts,",
+                "      FiveVolts, FiveVolts, FiveVolts, TwoPointFiveVolts]",
+                "    direction: [Output, Output, Input, Output, Output, Output,",
+                "      Input, Output, Output, Input, Output, Output]");
+            var expectedRanges = new[]
+            {
+                AnalogIOVoltageRange.FiveVolts, AnalogIOVoltageRange.TwoPointFiveVolts,
+                AnalogIOVoltageRange.FiveVolts, AnalogIOVoltageRange.FiveVolts,
+                AnalogIOVoltageRange.TwoPointFiveVolts, AnalogIOVoltageRange.TwoPointFiveVolts,
+                AnalogIOVoltageRange.FiveVolts, AnalogIOVoltageRange.TwoPointFiveVolts,
+                AnalogIOVoltageRange.FiveVolts, AnalogIOVoltageRange.FiveVolts,
+                AnalogIOVoltageRange.FiveVolts, AnalogIOVoltageRange.TwoPointFiveVolts
+            };
+            var expectedDirections = new[]
+            {
+                AnalogIODirection.Output, AnalogIODirection.Output, AnalogIODirection.Input,
+                AnalogIODirection.Output, AnalogIODirection.Output, AnalogIODirection.Output,
+                AnalogIODirection.Input, AnalogIODirection.Output, AnalogIODirection.Output,
+                AnalogIODirection.Input, AnalogIODirection.Output, AnalogIODirection.Output
+            };
+
+            var configuration = Deserialize(yaml);
+            var analog = configuration.BreakoutBoard.AnalogIo;
+            Assert.AreEqual(12, analog.InputRange.Count);
+            Assert.AreEqual(12, analog.Direction.Count);
+            CollectionAssert.AreEqual(expectedRanges, analog.InputRange);
+            CollectionAssert.AreEqual(expectedDirections, analog.Direction);
+        }
+
+        [TestMethod]
         public void BetaYamlCarriesLedSettings()
         {
             var yaml = string.Join("\n",
