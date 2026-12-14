@@ -65,8 +65,8 @@ namespace Aeon.Tests
             Assert.AreEqual(513u, device.NeuropixelsV2B.DeviceAddress);
             Assert.AreEqual(514u, device.Bno055.DeviceAddress);
             Assert.AreEqual(Bno055AxisSign.MirrorY | Bno055AxisSign.MirrorX, device.Bno055.AxisSign);
-            var electrodes = (NeuropixelsV2QuadShankProbeConfiguration)device.NeuropixelsV2A.ProbeConfiguration;
-            Assert.AreEqual(NeuropixelsV2QuadShankReference.Ground, electrodes.Reference);
+            var electrodes = (NeuropixelsV2ProbeConfiguration)device.NeuropixelsV2A.ProbeConfiguration;
+            Assert.AreEqual(NeuropixelsV2ReferenceSource.Ground, electrodes.Reference);
             Assert.AreEqual("gain.csv", electrodes.GainCalibrationFileName);
             Assert.AreEqual(8, device.PortVoltage.Requested);
 

@@ -10,7 +10,7 @@ public partial class NeuropixelsV2BetaProbeConfiguration
             Enable = value.Enable,
             EnableLed = value.EnableLed,
             ProbeConfiguration =
-                (OpenEphys.Onix1.NeuropixelsV2QuadShankProbeConfiguration)value.ProbeConfiguration
+                (OpenEphys.Onix1.NeuropixelsV2ProbeConfiguration)value.ProbeConfiguration
         };
     }
 }

@@ -20,7 +20,8 @@ namespace Aeon.Tests
                     EnableLed = false,
                     ProbeConfiguration = new NeuropixelsV2QuadShankConfiguration
                     {
-                        Reference = NeuropixelsV2QuadShankReference.Tip1
+                        Reference = NeuropixelsV2ReferenceSource.Tip,
+                        TipReferenceShanks = [0]
                     }
                 },
                 ProbeB = new NeuropixelsV2BetaProbeConfiguration { Enable = false }
@@ -35,11 +36,12 @@ namespace Aeon.Tests
             var configuration = CreateConfiguration();
             var headstage = (ConfigureHeadstageNeuropixelsV2eBeta)configuration;
             var probe = headstage.NeuropixelsV2A;
-            var electrodes = (NeuropixelsV2QuadShankProbeConfiguration)probe.ProbeConfiguration;
+            var electrodes = (NeuropixelsV2ProbeConfiguration)probe.ProbeConfiguration;
             Assert.AreEqual(configuration.TrackingLed, headstage.TrackingLed);
             Assert.AreEqual(configuration.ProbeA.Enable, probe.Enable);
             Assert.AreEqual(configuration.ProbeA.EnableLed, probe.EnableLed);
             Assert.AreEqual(configuration.ProbeA.ProbeConfiguration.Reference, electrodes.Reference);
+            CollectionAssert.AreEqual(configuration.ProbeA.ProbeConfiguration.TipReferenceShanks, electrodes.TipReferenceShanks);
             Assert.AreEqual(configuration.ProbeB.Enable, headstage.NeuropixelsV2B.Enable);
         }
 

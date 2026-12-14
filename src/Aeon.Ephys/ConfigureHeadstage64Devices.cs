@@ -13,7 +13,7 @@ public class ConfigureHeadstage64Devices
 {
     public Headstage64Configuration Configuration { get; set; } = new Headstage64Configuration();
 
-    public IObservable<ContextTask> Process(IObservable<ContextTask> source)
+    public IObservable<OnixContextTask> Process(IObservable<OnixContextTask> source)
     {
         return Observable.Defer(() => ((ConfigureHeadstage64)Configuration).Process(source));
     }

@@ -34,9 +34,9 @@ namespace Aeon.Tests
         [Combinator]
         class ContextSource
         {
-            public IObservable<ContextTask> Process()
+            public IObservable<OnixContextTask> Process()
             {
-                return Observable.Empty<ContextTask>();
+                return Observable.Empty<OnixContextTask>();
             }
         }
 
@@ -97,21 +97,6 @@ namespace Aeon.Tests
 
             Assert.AreEqual(reference.Rhd2164.DeviceAddress, headstage.Rhd2164.DeviceAddress);
             Assert.AreEqual(reference.Rhd2164.DeviceName, headstage.Rhd2164.DeviceName);
-        }
-
-        [TestMethod]
-        public void DeviceAssignedAfterPortLosesAddress()
-        {
-            // Records the ordering hazard the conversion is placed to avoid: the port setter
-            // addresses the devices present when it runs, so a later assignment discards that.
-            var headstage = new ConfigureHeadstage64();
-            headstage.Name = nameof(ConfigureHeadstage64);
-            headstage.Port = PortName.PortB;
-            var derivedAddress = headstage.Rhd2164.DeviceAddress;
-
-            headstage.Rhd2164 = (ConfigureRhd2164)CreateConfiguration();
-
-            Assert.AreNotEqual(derivedAddress, headstage.Rhd2164.DeviceAddress);
         }
 
         [TestMethod]

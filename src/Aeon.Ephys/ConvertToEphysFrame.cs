@@ -16,7 +16,7 @@ public class ConvertToEphysFrame
         return source.Select(value => new EphysFrame(value));
     }
 
-    public IObservable<EphysFrame> Process(IObservable<NeuropixelsV2eBetaDataFrame> source)
+    public IObservable<EphysFrame> Process(IObservable<NeuropixelsV2BetaDataFrame> source)
     {
         return source.Select(value => new EphysFrame(value));
     }

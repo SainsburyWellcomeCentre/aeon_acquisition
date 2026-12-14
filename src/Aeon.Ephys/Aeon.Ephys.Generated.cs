@@ -1665,7 +1665,8 @@ namespace Aeon.Ephys
             _enableLed = true;
             _probeConfiguration = new NeuropixelsV2QuadShankConfiguration();
             _probeConfiguration.InvertPolarity = true;
-            _probeConfiguration.Reference = OpenEphys.Onix1.NeuropixelsV2QuadShankReference.External;
+            _probeConfiguration.Reference = OpenEphys.Onix1.NeuropixelsV2ReferenceSource.External;
+            _probeConfiguration.TipReferenceShanks = new System.Collections.Generic.List<int>();
             _probeConfiguration.GainCalibrationFileName = "";
             _probeConfiguration.ProbeInterfaceFileName = "";
         }
@@ -1777,7 +1778,9 @@ namespace Aeon.Ephys
     
         private bool _invertPolarity;
     
-        private OpenEphys.Onix1.NeuropixelsV2QuadShankReference _reference;
+        private OpenEphys.Onix1.NeuropixelsV2ReferenceSource _reference;
+    
+        private System.Collections.Generic.List<int> _tipReferenceShanks;
     
         private string _gainCalibrationFileName;
     
@@ -1786,7 +1789,8 @@ namespace Aeon.Ephys
         public NeuropixelsV2QuadShankConfiguration()
         {
             _invertPolarity = true;
-            _reference = OpenEphys.Onix1.NeuropixelsV2QuadShankReference.External;
+            _reference = OpenEphys.Onix1.NeuropixelsV2ReferenceSource.External;
+            _tipReferenceShanks = new System.Collections.Generic.List<int>();
             _gainCalibrationFileName = "";
             _probeInterfaceFileName = "";
         }
@@ -1795,6 +1799,7 @@ namespace Aeon.Ephys
         {
             _invertPolarity = other._invertPolarity;
             _reference = other._reference;
+            _tipReferenceShanks = other._tipReferenceShanks;
             _gainCalibrationFileName = other._gainCalibrationFileName;
             _probeInterfaceFileName = other._probeInterfaceFileName;
         }
@@ -1824,7 +1829,7 @@ namespace Aeon.Ephys
         [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
         [YamlDotNet.Serialization.YamlMemberAttribute(Alias="reference")]
         [System.ComponentModel.DescriptionAttribute("The reference source of all enabled electrodes.")]
-        public OpenEphys.Onix1.NeuropixelsV2QuadShankReference Reference
+        public OpenEphys.Onix1.NeuropixelsV2ReferenceSource Reference
         {
             get
             {
@@ -1833,6 +1838,25 @@ namespace Aeon.Ephys
             set
             {
                 _reference = value;
+            }
+        }
+    
+        /// <summary>
+        /// The zero-based indices of the shanks that form the tip reference.
+        /// </summary>
+        [System.Xml.Serialization.XmlIgnoreAttribute()]
+        [Newtonsoft.Json.JsonPropertyAttribute("tipReferenceShanks", ObjectCreationHandling=Newtonsoft.Json.ObjectCreationHandling.Replace)]
+        [YamlDotNet.Serialization.YamlMemberAttribute(Alias="tipReferenceShanks")]
+        [System.ComponentModel.DescriptionAttribute("The zero-based indices of the shanks that form the tip reference.")]
+        public System.Collections.Generic.List<int> TipReferenceShanks
+        {
+            get
+            {
+                return _tipReferenceShanks;
+            }
+            set
+            {
+                _tipReferenceShanks = value;
             }
         }
     
@@ -1855,12 +1879,11 @@ namespace Aeon.Ephys
         }
     
         /// <summary>
-        /// The path of a probe interface file selecting the enabled electrodes. Left empty, the default channel map is used.
+        /// ProbeInterface file of enabled electrodes, or empty for the default channel map.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("probeInterfaceFileName")]
         [YamlDotNet.Serialization.YamlMemberAttribute(Alias="probeInterfaceFileName")]
-        [System.ComponentModel.DescriptionAttribute("The path of a probe interface file selecting the enabled electrodes. Left empty, " +
-            "the default channel map is used.")]
+        [System.ComponentModel.DescriptionAttribute("ProbeInterface file of enabled electrodes, or empty for the default channel map.")]
         public string ProbeInterfaceFileName
         {
             get
@@ -1887,6 +1910,7 @@ namespace Aeon.Ephys
         {
             stringBuilder.Append("InvertPolarity = " + _invertPolarity + ", ");
             stringBuilder.Append("Reference = " + _reference + ", ");
+            stringBuilder.Append("TipReferenceShanks = " + _tipReferenceShanks + ", ");
             stringBuilder.Append("GainCalibrationFileName = " + _gainCalibrationFileName + ", ");
             stringBuilder.Append("ProbeInterfaceFileName = " + _probeInterfaceFileName);
             return true;
@@ -1947,7 +1971,8 @@ namespace Aeon.Ephys
             _probeA.ProbeConfiguration.GainCalibrationFileName = "";
             _probeA.ProbeConfiguration.InvertPolarity = true;
             _probeA.ProbeConfiguration.ProbeInterfaceFileName = "";
-            _probeA.ProbeConfiguration.Reference = OpenEphys.Onix1.NeuropixelsV2QuadShankReference.External;
+            _probeA.ProbeConfiguration.Reference = OpenEphys.Onix1.NeuropixelsV2ReferenceSource.External;
+            _probeA.ProbeConfiguration.TipReferenceShanks = new System.Collections.Generic.List<int>();
             _probeB = new NeuropixelsV2BetaProbeConfiguration();
             _probeB.Enable = true;
             _probeB.EnableLed = true;
@@ -1955,7 +1980,8 @@ namespace Aeon.Ephys
             _probeB.ProbeConfiguration.GainCalibrationFileName = "";
             _probeB.ProbeConfiguration.InvertPolarity = true;
             _probeB.ProbeConfiguration.ProbeInterfaceFileName = "";
-            _probeB.ProbeConfiguration.Reference = OpenEphys.Onix1.NeuropixelsV2QuadShankReference.External;
+            _probeB.ProbeConfiguration.Reference = OpenEphys.Onix1.NeuropixelsV2ReferenceSource.External;
+            _probeB.ProbeConfiguration.TipReferenceShanks = new System.Collections.Generic.List<int>();
             _bno055 = new PolledBno055Configuration();
             _bno055.Enable = true;
             _bno055.AxisMap = OpenEphys.Onix1.Bno055AxisMap.YZX;
@@ -2193,14 +2219,16 @@ namespace Aeon.Ephys
             _probeA.ProbeConfiguration.GainCalibrationFileName = "";
             _probeA.ProbeConfiguration.InvertPolarity = true;
             _probeA.ProbeConfiguration.ProbeInterfaceFileName = "";
-            _probeA.ProbeConfiguration.Reference = OpenEphys.Onix1.NeuropixelsV2QuadShankReference.External;
+            _probeA.ProbeConfiguration.Reference = OpenEphys.Onix1.NeuropixelsV2ReferenceSource.External;
+            _probeA.ProbeConfiguration.TipReferenceShanks = new System.Collections.Generic.List<int>();
             _probeB = new NeuropixelsV2eProbeConfiguration();
             _probeB.Enable = true;
             _probeB.ProbeConfiguration = new NeuropixelsV2QuadShankConfiguration();
             _probeB.ProbeConfiguration.GainCalibrationFileName = "";
             _probeB.ProbeConfiguration.InvertPolarity = true;
             _probeB.ProbeConfiguration.ProbeInterfaceFileName = "";
-            _probeB.ProbeConfiguration.Reference = OpenEphys.Onix1.NeuropixelsV2QuadShankReference.External;
+            _probeB.ProbeConfiguration.Reference = OpenEphys.Onix1.NeuropixelsV2ReferenceSource.External;
+            _probeB.ProbeConfiguration.TipReferenceShanks = new System.Collections.Generic.List<int>();
             _bno055 = new PolledBno055Configuration();
             _bno055.Enable = true;
             _bno055.AxisMap = OpenEphys.Onix1.Bno055AxisMap.YZX;
@@ -2401,7 +2429,8 @@ namespace Aeon.Ephys
             _enable = true;
             _probeConfiguration = new NeuropixelsV2QuadShankConfiguration();
             _probeConfiguration.InvertPolarity = true;
-            _probeConfiguration.Reference = OpenEphys.Onix1.NeuropixelsV2QuadShankReference.External;
+            _probeConfiguration.Reference = OpenEphys.Onix1.NeuropixelsV2ReferenceSource.External;
+            _probeConfiguration.TipReferenceShanks = new System.Collections.Generic.List<int>();
             _probeConfiguration.GainCalibrationFileName = "";
             _probeConfiguration.ProbeInterfaceFileName = "";
         }

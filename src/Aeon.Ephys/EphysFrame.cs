@@ -19,7 +19,7 @@ public class EphysFrame
         AmplifierData = value.AmplifierData;
     }
 
-    public EphysFrame(NeuropixelsV2eBetaDataFrame value)
+    public EphysFrame(NeuropixelsV2BetaDataFrame value)
     {
         BufferedDataFrame = value;
         AmplifierData = value.AmplifierData;
