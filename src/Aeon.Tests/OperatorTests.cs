@@ -35,5 +35,14 @@ namespace Aeon.Tests
             AssertWorkflow.CanLoadEmbeddedResources(translation);
             AssertWorkflow.CanLoadEmbeddedResources(video);
         }
+
+        [TestMethod]
+        public void Build_EphysAcquisition()
+        {
+            // EphysAcquisition declares the subjects and supplies the headstage input, so
+            // building it builds every ephys workflow it includes.
+            var ephys = Assembly.Load("Aeon.Ephys");
+            AssertWorkflow.CanBuildEmbeddedResource(ephys, "Aeon.Ephys.EphysAcquisition.bonsai");
+        }
     }
 }
