@@ -25,9 +25,9 @@ namespace Aeon.Tests
         [Combinator]
         class ContextSource
         {
-            public IObservable<ContextTask> Process()
+            public IObservable<OnixContextTask> Process()
             {
-                return Observable.Empty<ContextTask>();
+                return Observable.Empty<OnixContextTask>();
             }
         }
 

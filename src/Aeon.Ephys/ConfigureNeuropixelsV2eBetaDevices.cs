@@ -14,7 +14,7 @@ public class ConfigureNeuropixelsV2eBetaDevices
     public NeuropixelsV2eBetaConfiguration Configuration { get; set; } =
         new NeuropixelsV2eBetaConfiguration();
 
-    public IObservable<ContextTask> Process(IObservable<ContextTask> source)
+    public IObservable<OnixContextTask> Process(IObservable<OnixContextTask> source)
     {
         return Observable.Defer(
             () => ((ConfigureHeadstageNeuropixelsV2eBeta)Configuration).Process(source));

@@ -207,16 +207,13 @@ class HarpSyncSource(SchemaEnum, StrEnum, sgen_typename="OpenEphys.Onix1.HarpSyn
     CLOCK_ADAPTER = "ClockAdapter"
 
 
-class NeuropixelsV2QuadShankReference(
-    SchemaEnum, StrEnum, sgen_typename="OpenEphys.Onix1.NeuropixelsV2QuadShankReference"
+class NeuropixelsV2ReferenceSource(
+    SchemaEnum, StrEnum, sgen_typename="OpenEphys.Onix1.NeuropixelsV2ReferenceSource"
 ):
-    """Specifies the available reference sources of a Neuropixels 2.0 quad-shank probe."""
+    """Specifies the available reference sources of a Neuropixels 2.0 probe."""
 
     EXTERNAL = "External"
-    TIP_1 = "Tip1"
-    TIP_2 = "Tip2"
-    TIP_3 = "Tip3"
-    TIP_4 = "Tip4"
+    TIP = "Tip"
     GROUND = "Ground"
 
 
@@ -246,17 +243,20 @@ class NeuropixelsV2QuadShankConfiguration(SchemaModel):
     invert_polarity: bool = Field(
         default=True, description="Specifies whether the acquired voltages are inverted."
     )
-    reference: NeuropixelsV2QuadShankReference = Field(
-        default=NeuropixelsV2QuadShankReference.EXTERNAL,
+    reference: NeuropixelsV2ReferenceSource = Field(
+        default=NeuropixelsV2ReferenceSource.EXTERNAL,
         description="The reference source of all enabled electrodes.",
+    )
+    tip_reference_shanks: list[int] = Field(
+        default=[],
+        description="The zero-based indices of the shanks that form the tip reference.",
     )
     gain_calibration_file_name: str = Field(
         default="", description="The path of the gain calibration file supplied with the probe."
     )
     probe_interface_file_name: str = Field(
         default="",
-        description="The path of a probe interface file selecting the enabled electrodes. "
-        "Left empty, the default channel map is used.",
+        description="ProbeInterface file of enabled electrodes, or empty for the default channel map.",
     )
 
 

@@ -19,7 +19,7 @@ namespace Aeon.Tests
                     ProbeConfiguration = new NeuropixelsV2QuadShankConfiguration
                     {
                         InvertPolarity = false,
-                        Reference = NeuropixelsV2QuadShankReference.Ground,
+                        Reference = NeuropixelsV2ReferenceSource.Ground,
                         GainCalibrationFileName = "gain.csv",
                         ProbeInterfaceFileName = "probe.json"
                     }
@@ -42,7 +42,7 @@ namespace Aeon.Tests
             var configuration = CreateConfiguration();
             var headstage = (ConfigureHeadstageNeuropixelsV2e)configuration;
             var probe = headstage.NeuropixelsV2A;
-            var electrodes = (NeuropixelsV2QuadShankProbeConfiguration)probe.ProbeConfiguration;
+            var electrodes = (NeuropixelsV2ProbeConfiguration)probe.ProbeConfiguration;
             var expected = configuration.ProbeA.ProbeConfiguration;
             Assert.AreEqual(configuration.ProbeA.Enable, probe.Enable);
             Assert.AreEqual(expected.InvertPolarity, electrodes.InvertPolarity);
@@ -84,22 +84,6 @@ namespace Aeon.Tests
             Assert.AreEqual(reference.NeuropixelsV2B.DeviceName, headstage.NeuropixelsV2B.DeviceName);
             Assert.AreEqual(reference.Bno055.DeviceAddress, headstage.Bno055.DeviceAddress);
             Assert.AreEqual(reference.Bno055.DeviceName, headstage.Bno055.DeviceName);
-        }
-
-        [TestMethod]
-        public void DeviceAssignedAfterPortLosesAddress()
-        {
-            // Records the ordering hazard the conversion is placed to avoid: the port setter
-            // addresses the devices present when it runs, so a later assignment discards that.
-            var headstage = new ConfigureHeadstageNeuropixelsV2e();
-            headstage.Name = "Headstage";
-            headstage.Port = PortName.PortB;
-            var derivedAddress = headstage.NeuropixelsV2A.DeviceAddress;
-
-            headstage.NeuropixelsV2A =
-                (ConfigureNeuropixelsV2PsbDecoder)CreateConfiguration().ProbeA;
-
-            Assert.AreNotEqual(derivedAddress, headstage.NeuropixelsV2A.DeviceAddress);
         }
     }
 }

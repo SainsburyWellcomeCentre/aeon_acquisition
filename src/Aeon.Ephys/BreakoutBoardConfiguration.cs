@@ -10,8 +10,6 @@ public partial class BreakoutBoardConfiguration
 
     public static explicit operator OpenEphys.Onix1.ConfigureBreakoutBoard(BreakoutBoardConfiguration value)
     {
-        // Assigning a device clears the name the board stamped on it, and only the board
-        // name setter stamps it back, so the name must stay the last assignment.
         return new OpenEphys.Onix1.ConfigureBreakoutBoard
         {
             Heartbeat = (OpenEphys.Onix1.ConfigurePersistentHeartbeat)value.Heartbeat,

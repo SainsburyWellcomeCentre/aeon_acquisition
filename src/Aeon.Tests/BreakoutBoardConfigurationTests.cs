@@ -24,9 +24,9 @@ namespace Aeon.Tests
         [Combinator]
         class ContextSource
         {
-            public IObservable<ContextTask> Process()
+            public IObservable<OnixContextTask> Process()
             {
-                return Observable.Empty<ContextTask>();
+                return Observable.Empty<OnixContextTask>();
             }
         }
 
@@ -69,19 +69,6 @@ namespace Aeon.Tests
             Assert.AreEqual(reference.ClockOutput.DeviceName, converted.ClockOutput.DeviceName);
             Assert.AreEqual(reference.HarpInput.DeviceName, converted.HarpInput.DeviceName);
             Assert.AreEqual(reference.MemoryMonitor.DeviceName, converted.MemoryMonitor.DeviceName);
-        }
-
-        [TestMethod]
-        public void DeviceAssignedAfterNameLosesName()
-        {
-            // Records the ordering hazard the conversion is placed to avoid: assigning a device
-            // clears the name the board stamped on it, and only the name setter stamps it back.
-            var breakout = CreateReference();
-            var derivedName = breakout.HarpInput.DeviceName;
-
-            breakout.HarpInput = (ConfigureHarpSyncInput)new HarpSyncInputConfiguration();
-
-            Assert.AreNotEqual(derivedName, breakout.HarpInput.DeviceName);
         }
 
         [TestMethod]

@@ -13,7 +13,7 @@ public class ConfigureNeuropixelsV2eDevices
 {
     public NeuropixelsV2eConfiguration Configuration { get; set; } = new NeuropixelsV2eConfiguration();
 
-    public IObservable<ContextTask> Process(IObservable<ContextTask> source)
+    public IObservable<OnixContextTask> Process(IObservable<OnixContextTask> source)
     {
         return Observable.Defer(() => ((ConfigureHeadstageNeuropixelsV2e)Configuration).Process(source));
     }

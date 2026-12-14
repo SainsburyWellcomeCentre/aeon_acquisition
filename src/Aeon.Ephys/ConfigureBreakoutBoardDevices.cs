@@ -13,7 +13,7 @@ public class ConfigureBreakoutBoardDevices
 {
     public BreakoutBoardConfiguration Configuration { get; set; } = new BreakoutBoardConfiguration();
 
-    public IObservable<ContextTask> Process(IObservable<ContextTask> source)
+    public IObservable<OnixContextTask> Process(IObservable<OnixContextTask> source)
     {
         return Observable.Defer(() => ((ConfigureBreakoutBoard)Configuration).Process(source));
     }
