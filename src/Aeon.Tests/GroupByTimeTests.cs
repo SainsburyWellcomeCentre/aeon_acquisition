@@ -283,5 +283,68 @@ namespace Aeon.Tests
             Assert.HasCount(2, tracker.Opened);
             Assert.AreNotEqual(tracker.Opened[0], tracker.Opened[1]);
         }
+
+        [TestMethod]
+        public void Process_GroupedSequence_EmitsChunkPerGroupAndHour()
+        {
+            var subjects = Enumerable.Range(0, 2).Select(_ => new Subject<Timestamped<int>>()).ToArray();
+            var groupByTime = new GroupByTime { ChunkSize = 1, ClosingDuration = TimeSpan.Zero };
+            var keys = new List<ChunkKey<int>>();
+            var grouped = groupByTime.Process(subjects.Select((subject, group) => subject.GroupBy(_ => group)).Merge());
+            using (grouped.Subscribe(chunk => keys.Add(chunk.Key)))
+            {
+                subjects[0].OnNext(Timestamped.Create(1, 0));
+                subjects[1].OnNext(Timestamped.Create(2, 0));
+                subjects[0].OnNext(Timestamped.Create(3, 3660));
+                subjects[1].OnNext(Timestamped.Create(4, 3660));
+            }
+
+            var firstHour = new DateTime(1904, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+            var secondHour = firstHour.AddHours(1);
+            Assert.AreSequenceEqual(
+                new[]
+                {
+                    new ChunkKey<int>(0, firstHour),
+                    new ChunkKey<int>(1, firstHour),
+                    new ChunkKey<int>(0, secondHour),
+                    new ChunkKey<int>(1, secondHour)
+                },
+                keys.ToArray());
+        }
+
+        [TestMethod]
+        public void Process_GroupedSequence_ClosesEachGroupChunkOnItsOwnClock()
+        {
+            var subjects = Enumerable.Range(0, 2).Select(_ => new Subject<Timestamped<int>>()).ToArray();
+            var groupByTime = new GroupByTime { ChunkSize = 1, ClosingDuration = TimeSpan.Zero };
+            var completed = new List<ChunkKey<int>>();
+            var grouped = groupByTime.Process(subjects.Select((subject, group) => subject.GroupBy(_ => group)).Merge());
+            using (grouped.Subscribe(chunk => chunk.Subscribe(_ => { }, () => completed.Add(chunk.Key))))
+            {
+                subjects[0].OnNext(Timestamped.Create(1, 0));
+                subjects[1].OnNext(Timestamped.Create(2, 0));
+                subjects[0].OnNext(Timestamped.Create(3, 3660));
+                Assert.AreSequenceEqual(new[] { new ChunkKey<int>(0, new DateTime(1904, 1, 1, 0, 0, 0, DateTimeKind.Utc)) }, completed.ToArray());
+            }
+        }
+
+        [TestMethod]
+        public void Process_GroupedSequence_CompletesWhenAllGroupsComplete()
+        {
+            var subjects = Enumerable.Range(0, 2).Select(_ => new Subject<Timestamped<int>>()).ToArray();
+            var groupByTime = new GroupByTime { ChunkSize = 1, ClosingDuration = TimeSpan.Zero };
+            var completed = false;
+            var grouped = groupByTime.Process(subjects.Select((subject, group) => subject.GroupBy(_ => group)).Merge());
+            using (grouped.Subscribe(_ => { }, () => completed = true))
+            {
+                subjects[0].OnNext(Timestamped.Create(1, 0));
+                subjects[1].OnNext(Timestamped.Create(2, 0));
+                subjects[0].OnCompleted();
+                Assert.IsFalse(completed);
+                subjects[1].OnCompleted();
+            }
+
+            Assert.IsTrue(completed);
+        }
     }
 }
