@@ -6,6 +6,7 @@
                  xmlns:rx="clr-namespace:Bonsai.Reactive;assembly=Bonsai.Core"
                  xmlns:harp="clr-namespace:Bonsai.Harp;assembly=Bonsai.Harp"
                  xmlns="https://bonsai-rx.org/2018/workflow">
+  <Description>Streams the Harp synchronisation and memory usage data of the ONIX breakout board. It finds the breakout board devices by name, so they must be configured on the ONIX context. The including workflow must declare these subjects. OnixHarpSync: a subject of Timestamped HarpSyncInputDataFrame that this workflow publishes Harp synchronisation data into. OnixMemoryUsage: a subject of MemoryMonitorDataFrame that this workflow publishes memory usage data into.</Description>
   <Workflow>
     <Nodes>
       <Expression xsi:type="Combinator">

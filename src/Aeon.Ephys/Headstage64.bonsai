@@ -5,7 +5,7 @@
                  xmlns:p1="clr-namespace:Aeon.Ephys;assembly=Aeon.Ephys"
                  xmlns:onix1="clr-namespace:OpenEphys.Onix1;assembly=OpenEphys.Onix1"
                  xmlns="https://bonsai-rx.org/2018/workflow">
-  <Description>Acquires data from an ONIX 64-channel headstage described by the specified configuration.</Description>
+  <Description>Acquires data from an ONIX 64-channel headstage described by the specified configuration. The including workflow must declare these subjects. EphysContext: a BehaviorSubject of OnixContextTask that this workflow subscribes to for the ONIX context. ReadBufferSize: an AsyncSubject of Int32 that this workflow publishes the headstage buffer size into and subscribes to. ProbeA: a subject of EphysFrame that this workflow publishes amplifier data into. HeadstageBno055: a subject of Bno055DataFrame that this workflow publishes orientation data into.</Description>
   <Workflow>
     <Nodes>
       <Expression xsi:type="WorkflowInput">
