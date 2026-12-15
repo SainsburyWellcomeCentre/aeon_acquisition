@@ -2,6 +2,7 @@
 using System.IO;
 using System.Reactive.Linq;
 using System.Xml;
+using Aeon.Ephys;
 using Aeon.Video;
 using Bonsai;
 using Bonsai.Expressions;
@@ -109,6 +110,18 @@ namespace Aeon.Tests
         public void Build_LogHarpDemux_AcceptsHarpMessages()
         {
             AssertBuilds<HarpMessage>("Aeon.Acquisition:LogHarpDemux.bonsai");
+        }
+
+        [TestMethod]
+        public void Build_LogBinaryData_AcceptsIndexedWindows()
+        {
+            AssertBuilds<IObservable<Mat>>("Aeon.Acquisition:LogBinaryData.bonsai");
+        }
+
+        [TestMethod]
+        public void Build_LogDataFrame_AcceptsIndexedWindows()
+        {
+            AssertBuilds<IObservable<EphysFrame>>("Aeon.Ephys:LogDataFrame.bonsai");
         }
     }
 }

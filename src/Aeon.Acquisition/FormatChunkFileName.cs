@@ -29,21 +29,33 @@ namespace Aeon.Acquisition
 
         public IObservable<string> Process(IObservable<DateTime> source)
         {
-            var pathPrefix = PathPrefix;
-            var logName = LogName;
-            var extension = Extension;
-            ValidateSettings(pathPrefix, logName);
-            return source.Select(time => GetFileName(pathPrefix, logName, null, time, extension));
+            return Process(source, FormatChunkKey);
         }
 
-        public IObservable<string> Process<TGroupKey>(IObservable<ChunkKey<TGroupKey>> source)
+        public IObservable<string> Process(IObservable<int> source)
+        {
+            return Process(source, FormatChunkKey);
+        }
+
+        public IObservable<string> Process<TGroupKey>(IObservable<GroupedKey<TGroupKey, DateTime>> source)
+        {
+            var groupKeyFormat = GroupKeyFormat;
+            return Process(source, key => $"{FormatGroupKey(groupKeyFormat, key.GroupKey)}_{FormatChunkKey(key.ChunkKey)}");
+        }
+
+        public IObservable<string> Process<TGroupKey>(IObservable<GroupedKey<TGroupKey, int>> source)
+        {
+            var groupKeyFormat = GroupKeyFormat;
+            return Process(source, key => $"{FormatGroupKey(groupKeyFormat, key.GroupKey)}_{FormatChunkKey(key.ChunkKey)}");
+        }
+
+        IObservable<string> Process<TSource>(IObservable<TSource> source, Func<TSource, string> chunkNameSelector)
         {
             var pathPrefix = PathPrefix;
             var logName = LogName;
             var extension = Extension;
-            var groupKeyFormat = GroupKeyFormat;
             ValidateSettings(pathPrefix, logName);
-            return source.Select(key => GetFileName(pathPrefix, logName, FormatGroupKey(groupKeyFormat, key.GroupKey), key.Time, extension));
+            return source.Select(value => GetFileName(pathPrefix, logName, chunkNameSelector(value), extension));
         }
 
         static void ValidateSettings(string pathPrefix, string logName)
@@ -66,11 +78,20 @@ namespace Aeon.Acquisition
                 : string.Format(CultureInfo.InvariantCulture, groupKeyFormat, groupKey);
         }
 
-        static string GetFileName(string pathPrefix, string logName, string groupName, DateTime time, string extension)
+        static string FormatChunkKey(DateTime time)
+        {
+            return FormatDateTimeIso8601.Format(time);
+        }
+
+        static string FormatChunkKey(int index)
+        {
+            return index.ToString(CultureInfo.InvariantCulture);
+        }
+
+        static string GetFileName(string pathPrefix, string logName, string chunkName, string extension)
         {
             var folderName = logName.Split(FolderSeparator, StringSplitOptions.RemoveEmptyEntries).FirstOrDefault() ?? logName;
-            var baseName = groupName == null ? logName : $"{logName}_{groupName}";
-            var fileName = $"{baseName}_{FormatDateTimeIso8601.Format(time)}";
+            var fileName = $"{logName}_{chunkName}";
             if (!string.IsNullOrEmpty(extension))
             {
                 fileName = $"{fileName}.{extension}";

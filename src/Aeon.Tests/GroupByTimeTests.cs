@@ -289,7 +289,7 @@ namespace Aeon.Tests
         {
             var subjects = Enumerable.Range(0, 2).Select(_ => new Subject<Timestamped<int>>()).ToArray();
             var groupByTime = new GroupByTime { ChunkSize = 1, ClosingDuration = TimeSpan.Zero };
-            var keys = new List<ChunkKey<int>>();
+            var keys = new List<GroupedKey<int, DateTime>>();
             var grouped = groupByTime.Process(subjects.Select((subject, group) => subject.GroupBy(_ => group)).Merge());
             using (grouped.Subscribe(chunk => keys.Add(chunk.Key)))
             {
@@ -304,10 +304,10 @@ namespace Aeon.Tests
             Assert.AreSequenceEqual(
                 new[]
                 {
-                    new ChunkKey<int>(0, firstHour),
-                    new ChunkKey<int>(1, firstHour),
-                    new ChunkKey<int>(0, secondHour),
-                    new ChunkKey<int>(1, secondHour)
+                    new GroupedKey<int, DateTime>(0, firstHour),
+                    new GroupedKey<int, DateTime>(1, firstHour),
+                    new GroupedKey<int, DateTime>(0, secondHour),
+                    new GroupedKey<int, DateTime>(1, secondHour)
                 },
                 keys.ToArray());
         }
@@ -317,14 +317,14 @@ namespace Aeon.Tests
         {
             var subjects = Enumerable.Range(0, 2).Select(_ => new Subject<Timestamped<int>>()).ToArray();
             var groupByTime = new GroupByTime { ChunkSize = 1, ClosingDuration = TimeSpan.Zero };
-            var completed = new List<ChunkKey<int>>();
+            var completed = new List<GroupedKey<int, DateTime>>();
             var grouped = groupByTime.Process(subjects.Select((subject, group) => subject.GroupBy(_ => group)).Merge());
             using (grouped.Subscribe(chunk => chunk.Subscribe(_ => { }, () => completed.Add(chunk.Key))))
             {
                 subjects[0].OnNext(Timestamped.Create(1, 0));
                 subjects[1].OnNext(Timestamped.Create(2, 0));
                 subjects[0].OnNext(Timestamped.Create(3, 3660));
-                Assert.AreSequenceEqual(new[] { new ChunkKey<int>(0, new DateTime(1904, 1, 1, 0, 0, 0, DateTimeKind.Utc)) }, completed.ToArray());
+                Assert.AreSequenceEqual(new[] { new GroupedKey<int, DateTime>(0, new DateTime(1904, 1, 1, 0, 0, 0, DateTimeKind.Utc)) }, completed.ToArray());
             }
         }
 

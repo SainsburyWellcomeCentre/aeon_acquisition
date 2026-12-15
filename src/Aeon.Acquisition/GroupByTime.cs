@@ -98,7 +98,7 @@ namespace Aeon.Acquisition
                 : source.Publish(shared => GroupByUntilChunkCloses(shared, shared.Select(timeSelector)));
         }
 
-        IObservable<IGroupedObservable<ChunkKey<TKey>, TResult>> ChunkGroups<TKey, TSource, TResult>(
+        IObservable<IGroupedObservable<GroupedKey<TKey, DateTime>, TResult>> ChunkGroups<TKey, TSource, TResult>(
             IObservable<IGroupedObservable<TKey, TSource>> source,
             Func<TSource, double> timeSelector,
             Func<TSource, TResult> resultSelector,
@@ -106,7 +106,7 @@ namespace Aeon.Acquisition
         {
             var chunkSize = ChunkSize;
             var closingDuration = ClosingDuration;
-            return Observable.Create<IGroupedObservable<ChunkKey<TKey>, TResult>>(observer =>
+            return Observable.Create<IGroupedObservable<GroupedKey<TKey, DateTime>, TResult>>(observer =>
             {
                 var gate = new object();
                 var subscriptions = new CompositeDisposable();
@@ -153,7 +153,7 @@ namespace Aeon.Acquisition
                     {
                         lock (gate)
                         {
-                            observer.OnNext(new GroupedObservable<ChunkKey<TKey>, TResult>(new ChunkKey<TKey>(group.Key, chunk.Key), chunk));
+                            observer.OnNext(new GroupedObservable<GroupedKey<TKey, DateTime>, TResult>(new GroupedKey<TKey, DateTime>(group.Key, chunk.Key), chunk));
                         }
                     }));
                 OnCompleted();
@@ -185,29 +185,29 @@ namespace Aeon.Acquisition
             IObservable<HarpMessage> heartbeats)
             => Process(source, value => value.Item2, value => Timestamped.Create(value.Item1, value.Item2), heartbeats);
 
-        public IObservable<IGroupedObservable<ChunkKey<TKey>, Timestamped<TSource>>> Process<TKey, TSource>(
+        public IObservable<IGroupedObservable<GroupedKey<TKey, DateTime>, Timestamped<TSource>>> Process<TKey, TSource>(
             IObservable<IGroupedObservable<TKey, Timestamped<TSource>>> source)
             => ChunkGroups(source, value => value.Seconds, value => value, heartbeats: null);
 
-        public IObservable<IGroupedObservable<ChunkKey<TKey>, HarpMessage>> Process<TKey>(
+        public IObservable<IGroupedObservable<GroupedKey<TKey, DateTime>, HarpMessage>> Process<TKey>(
             IObservable<IGroupedObservable<TKey, HarpMessage>> source)
             => ChunkGroups(source, value => value.GetTimestamp(), value => value, heartbeats: null);
 
-        public IObservable<IGroupedObservable<ChunkKey<TKey>, Timestamped<TSource>>> Process<TKey, TSource>(
+        public IObservable<IGroupedObservable<GroupedKey<TKey, DateTime>, Timestamped<TSource>>> Process<TKey, TSource>(
             IObservable<IGroupedObservable<TKey, Tuple<TSource, double>>> source)
             => ChunkGroups(source, value => value.Item2, value => Timestamped.Create(value.Item1, value.Item2), heartbeats: null);
 
-        public IObservable<IGroupedObservable<ChunkKey<TKey>, Timestamped<TSource>>> Process<TKey, TSource>(
+        public IObservable<IGroupedObservable<GroupedKey<TKey, DateTime>, Timestamped<TSource>>> Process<TKey, TSource>(
             IObservable<IGroupedObservable<TKey, Timestamped<TSource>>> source,
             IObservable<HarpMessage> heartbeats)
             => ChunkGroups(source, value => value.Seconds, value => value, heartbeats);
 
-        public IObservable<IGroupedObservable<ChunkKey<TKey>, HarpMessage>> Process<TKey>(
+        public IObservable<IGroupedObservable<GroupedKey<TKey, DateTime>, HarpMessage>> Process<TKey>(
             IObservable<IGroupedObservable<TKey, HarpMessage>> source,
             IObservable<HarpMessage> heartbeats)
             => ChunkGroups(source, value => value.GetTimestamp(), value => value, heartbeats);
 
-        public IObservable<IGroupedObservable<ChunkKey<TKey>, Timestamped<TSource>>> Process<TKey, TSource>(
+        public IObservable<IGroupedObservable<GroupedKey<TKey, DateTime>, Timestamped<TSource>>> Process<TKey, TSource>(
             IObservable<IGroupedObservable<TKey, Tuple<TSource, double>>> source,
             IObservable<HarpMessage> heartbeats)
             => ChunkGroups(source, value => value.Item2, value => Timestamped.Create(value.Item1, value.Item2), heartbeats);

@@ -33,10 +33,24 @@ namespace Aeon.Tests
         }
 
         [TestMethod]
-        public void Process_ChunkKey_IncludesGroupKey()
+        public void Process_GroupedKey_IncludesGroupKey()
         {
-            var result = CreateOperator().Process(Observable.Return(new ChunkKey<int>(3, ChunkTime))).Wait();
+            var result = CreateOperator().Process(Observable.Return(new GroupedKey<int, DateTime>(3, ChunkTime))).Wait();
             Assert.AreEqual(Path.Combine(PathPrefix, "Log", "Log_3_2026-01-01T010000Z.csv"), result);
+        }
+
+        [TestMethod]
+        public void Process_Index_UsesIndexInPlaceOfTime()
+        {
+            var result = CreateOperator().Process(Observable.Return(7)).Wait();
+            Assert.AreEqual(Path.Combine(PathPrefix, "Log", "Log_7.csv"), result);
+        }
+
+        [TestMethod]
+        public void Process_GroupedIndex_IncludesGroupKeyAndIndex()
+        {
+            var result = CreateOperator().Process(Observable.Return(new GroupedKey<int, int>(3, 7))).Wait();
+            Assert.AreEqual(Path.Combine(PathPrefix, "Log", "Log_3_7.csv"), result);
         }
 
         [TestMethod]
@@ -45,14 +59,14 @@ namespace Aeon.Tests
         [DataRow("{0}")]
         public void Process_GroupKeyFormatDefault_FormatsGroupKeyAsIs(string groupKeyFormat)
         {
-            var result = CreateOperator(groupKeyFormat).Process(Observable.Return(new ChunkKey<double>(1.5, ChunkTime))).Wait();
+            var result = CreateOperator(groupKeyFormat).Process(Observable.Return(new GroupedKey<double, DateTime>(1.5, ChunkTime))).Wait();
             Assert.AreEqual(Path.Combine(PathPrefix, "Log", "Log_1.5_2026-01-01T010000Z.csv"), result);
         }
 
         [TestMethod]
         public void Process_GroupKeyFormat_FormatsGroupKey()
         {
-            var result = CreateOperator("{0:D2}").Process(Observable.Return(new ChunkKey<int>(3, ChunkTime))).Wait();
+            var result = CreateOperator("{0:D2}").Process(Observable.Return(new GroupedKey<int, DateTime>(3, ChunkTime))).Wait();
             Assert.AreEqual(Path.Combine(PathPrefix, "Log", "Log_03_2026-01-01T010000Z.csv"), result);
         }
 
