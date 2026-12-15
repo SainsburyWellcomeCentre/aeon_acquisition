@@ -36,7 +36,7 @@
         <rx:KeySelector>Key</rx:KeySelector>
       </Expression>
       <Expression xsi:type="ExternalizedMapping">
-        <Property Name="Name" DisplayName="LogName" Description="The base name of the data log, without extension." />
+        <Property Name="LogName" Description="The base name of the data log, without extension." />
       </Expression>
       <Expression xsi:type="rx:CreateObservable">
         <Name>LogHarp</Name>
@@ -64,10 +64,10 @@
               <Selector>Key</Selector>
             </Expression>
             <Expression xsi:type="ExternalizedMapping">
-              <Property Name="Name" />
+              <Property Name="LogName" />
             </Expression>
             <Expression xsi:type="IncludeWorkflow" Path="Aeon.Acquisition:FormatFileName.bonsai">
-              <Name>HarpData</Name>
+              <LogName>HarpData</LogName>
               <Extension>bin</Extension>
             </Expression>
             <Expression xsi:type="PropertyMapping">
@@ -99,7 +99,7 @@
         </Workflow>
       </Expression>
       <Expression xsi:type="Combinator">
-        <Combinator xsi:type="rx:Switch" />
+        <Combinator xsi:type="rx:Merge" />
       </Expression>
       <Expression xsi:type="WorkflowOutput" />
     </Nodes>

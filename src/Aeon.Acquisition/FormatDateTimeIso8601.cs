@@ -11,9 +11,14 @@ namespace Aeon.Acquisition
     [WorkflowElementCategory(ElementCategory.Transform)]
     public class FormatDateTimeIso8601
     {
+        internal static string Format(DateTime value)
+        {
+            return value.ToString("yyyy-MM-ddTHHmmss.FFFFFFFK").Replace(":", string.Empty);
+        }
+
         public IObservable<string> Process(IObservable<DateTime> source)
         {
-            return source.Select(value => value.ToString("yyyy-MM-ddTHHmmss.FFFFFFFK").Replace(":", string.Empty));
+            return source.Select(Format);
         }
 
         public IObservable<string> Process(IObservable<DateTimeOffset> source)
