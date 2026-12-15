@@ -37,13 +37,7 @@ namespace Aeon.Acquisition
             return Process(source, FormatChunkKey);
         }
 
-        public IObservable<string> Process<TGroupKey>(IObservable<GroupedKey<TGroupKey, DateTime>> source)
-        {
-            var groupKeyFormat = GroupKeyFormat;
-            return Process(source, key => $"{FormatGroupKey(groupKeyFormat, key.GroupKey)}_{FormatChunkKey(key.ChunkKey)}");
-        }
-
-        public IObservable<string> Process<TGroupKey>(IObservable<GroupedKey<TGroupKey, int>> source)
+        public IObservable<string> Process<TGroupKey>(IObservable<ChunkTime<TGroupKey>> source)
         {
             var groupKeyFormat = GroupKeyFormat;
             return Process(source, key => $"{FormatGroupKey(groupKeyFormat, key.GroupKey)}_{FormatChunkKey(key.ChunkKey)}");
