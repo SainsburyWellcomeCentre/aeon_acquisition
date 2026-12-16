@@ -27,6 +27,10 @@ namespace Aeon.Acquisition
         {
         }
 
+        [Externalizable(false)]
+        [Description("Specifies the inner properties used as key for each group.")]
+        public string KeySelector { get; set; }
+
         public override Range<int> ArgumentRange => argumentRange;
 
         public override Expression Build(IEnumerable<Expression> arguments)
@@ -37,49 +41,58 @@ namespace Aeon.Acquisition
                 throw new InvalidOperationException("There must be at least one input to the create group operator.");
             }
 
-            Type keyType, elementType;
+            var keySelector = KeySelector;
             var sourceType = source.Type.GetGenericArguments()[0];
             var selectorParameter = Expression.Parameter(source.Type);
             if (sourceType.IsGenericType && sourceType.GetGenericTypeDefinition() == typeof(IGroupedObservable<,>))
             {
+                if (!string.IsNullOrEmpty(keySelector))
+                {
+                    throw new InvalidOperationException("A key selector cannot be specified for a sequence of groups.");
+                }
+
                 var sourceTypeArguments = sourceType.GetGenericArguments();
-                keyType = sourceTypeArguments[0];
-                elementType = sourceTypeArguments[1];
-            }
-            else
-            {
-                keyType = sourceType;
-                elementType = null;
-            }
-
-            return BuildWorkflow(new[] { selectorParameter }, null, selectorBody =>
-            {
-                var selector = Expression.Lambda(selectorBody, selectorParameter);
-                var resultType = selectorBody.Type.GetGenericArguments()[0];
-
-                return Expression.Call(
+                return BuildWorkflow(new[] { selectorParameter }, null, selectorBody => Expression.Call(
                     typeof(CreateGroup),
                     nameof(Process),
-                    elementType != null
-                        ? new[] { keyType, elementType, resultType }
-                        : new[] { keyType, resultType },
-                    source, selector);
-            });
+                    new[] { sourceTypeArguments[0], sourceTypeArguments[1], selectorBody.Type.GetGenericArguments()[0] },
+                    source,
+                    Expression.Lambda(selectorBody, selectorParameter)));
+            }
+
+            var keyParameter = Expression.Parameter(sourceType);
+            var keySelectorLambda = Expression.Lambda(SelectKey(keyParameter, keySelector), keyParameter);
+            return BuildWorkflow(new[] { selectorParameter }, null, selectorBody => Expression.Call(
+                typeof(CreateGroup),
+                nameof(Process),
+                new[] { sourceType, keySelectorLambda.ReturnType, selectorBody.Type.GetGenericArguments()[0] },
+                source,
+                keySelectorLambda,
+                Expression.Lambda(selectorBody, selectorParameter)));
         }
 
-        static IObservable<IGroupedObservable<TKey, TResult>> Process<TKey, TResult>(
-            IObservable<TKey> source,
-            Func<IObservable<TKey>, IObservable<TResult>> selector)
+        static Expression SelectKey(Expression element, string keySelector)
+        {
+            var members = ExpressionHelper.SelectMembers(element, keySelector).ToArray();
+            return members.Length == 1
+                ? members[0]
+                : Expression.Call(typeof(Tuple), nameof(Tuple.Create), Array.ConvertAll(members, member => member.Type), members);
+        }
+
+        static IObservable<IGroupedObservable<TKey, TResult>> Process<TSource, TKey, TResult>(
+            IObservable<TSource> source,
+            Func<TSource, TKey> keySelector,
+            Func<IObservable<TSource>, IObservable<TResult>> selector)
         {
             return Observable.Create<IGroupedObservable<TKey, TResult>>(observer =>
             {
                 var outerDisposable = new SingleAssignmentDisposable();
                 var groupDisposable = new CompositeDisposable(outerDisposable);
 
-                var keyObserver = Observer.Create<TKey>(
-                    key =>
+                var elementObserver = Observer.Create<TSource>(
+                    element =>
                     {
-                        var innerObservable = new GroupedObservable<TKey, TResult>(key, selector(Observable.Return(key)));
+                        var innerObservable = new GroupedObservable<TKey, TResult>(keySelector(element), selector(Observable.Return(element)));
                         observer.OnNext(innerObservable);
 
                         var innerDisposable = new SingleAssignmentDisposable();
@@ -95,9 +108,9 @@ namespace Aeon.Acquisition
                                 }
                             });
 
+                        groupDisposable.Add(innerDisposable);
                         innerObservable.SubscribeSafe(innerObserver);
                         innerDisposable.Disposable = innerObservable.Source.Connect();
-                        groupDisposable.Add(innerDisposable);
                     },
                     observer.OnError,
                     () =>
@@ -109,7 +122,7 @@ namespace Aeon.Acquisition
                         }
                     });
 
-                outerDisposable.Disposable = source.SubscribeSafe(keyObserver);
+                outerDisposable.Disposable = source.SubscribeSafe(elementObserver);
                 return groupDisposable;
             });
         }
