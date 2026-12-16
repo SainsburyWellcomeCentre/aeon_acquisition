@@ -288,7 +288,7 @@ namespace Aeon.Ephys
             _clockOutput.Delay = 0D;
             _harpInput = new HarpSyncInputConfiguration();
             _harpInput.Enable = true;
-            _harpInput.Source = OpenEphys.Onix1.HarpSyncSource.ClockAdapter;
+            _harpInput.Source = OpenEphys.Onix1.HarpSyncSource.Breakout;
             _memoryMonitor = new MemoryMonitorConfiguration();
             _memoryMonitor.Enable = true;
             _memoryMonitor.SamplesPerSecond = 10;
@@ -381,12 +381,12 @@ namespace Aeon.Ephys
         }
     
         /// <summary>
-        /// The settings of the Harp synchronisation input.
+        /// The settings of the Harp synchronization input.
         /// </summary>
         [System.Xml.Serialization.XmlIgnoreAttribute()]
         [Newtonsoft.Json.JsonPropertyAttribute("harpInput", ObjectCreationHandling=Newtonsoft.Json.ObjectCreationHandling.Replace)]
         [YamlDotNet.Serialization.YamlMemberAttribute(Alias="harpInput")]
-        [System.ComponentModel.DescriptionAttribute("The settings of the Harp synchronisation input.")]
+        [System.ComponentModel.DescriptionAttribute("The settings of the Harp synchronization input.")]
         public HarpSyncInputConfiguration HarpInput
         {
             get
@@ -502,12 +502,11 @@ namespace Aeon.Ephys
         }
     
         /// <summary>
-        /// The dead time between digital event detections, in us, when sampling asynchronously.
+        /// The dead time between digital event detections in asynchronous sampling, in us.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("deadTime")]
         [YamlDotNet.Serialization.YamlMemberAttribute(Alias="deadTime")]
-        [System.ComponentModel.DescriptionAttribute("The dead time between digital event detections, in us, when sampling asynchronous" +
-            "ly.")]
+        [System.ComponentModel.DescriptionAttribute("The dead time between digital event detections in asynchronous sampling, in us.")]
         public double DeadTime
         {
             get
@@ -956,7 +955,7 @@ namespace Aeon.Ephys
             _breakoutBoard.ClockOutput.Frequency = 1000000D;
             _breakoutBoard.HarpInput = new HarpSyncInputConfiguration();
             _breakoutBoard.HarpInput.Enable = true;
-            _breakoutBoard.HarpInput.Source = OpenEphys.Onix1.HarpSyncSource.ClockAdapter;
+            _breakoutBoard.HarpInput.Source = OpenEphys.Onix1.HarpSyncSource.Breakout;
             _breakoutBoard.MemoryMonitor = new MemoryMonitorConfiguration();
             _breakoutBoard.MemoryMonitor.Enable = true;
             _breakoutBoard.MemoryMonitor.SamplesPerSecond = 10;
@@ -970,11 +969,11 @@ namespace Aeon.Ephys
         }
     
         /// <summary>
-        /// The ID of the implanted subject, naming its surgery record file.
+        /// The ID of the implanted subject.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("subject", Required=Newtonsoft.Json.Required.Always)]
         [YamlDotNet.Serialization.YamlMemberAttribute(Alias="subject")]
-        [System.ComponentModel.DescriptionAttribute("The ID of the implanted subject, naming its surgery record file.")]
+        [System.ComponentModel.DescriptionAttribute("The ID of the implanted subject.")]
         public string Subject
         {
             get
@@ -1059,11 +1058,10 @@ namespace Aeon.Ephys
 
 
     /// <summary>
-    /// Represents the acquisition settings of the breakout board Harp synchronisation input.
+    /// Represents the settings of the breakout board Harp synchronization input.
     /// </summary>
     [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.11.1.0 (Newtonsoft.Json v13.0.0.0, YamlDotNet v16.0.0.0)")]
-    [System.ComponentModel.DescriptionAttribute("Represents the acquisition settings of the breakout board Harp synchronisation in" +
-        "put.")]
+    [System.ComponentModel.DescriptionAttribute("Represents the settings of the breakout board Harp synchronization input.")]
     [Bonsai.WorkflowElementCategoryAttribute(Bonsai.ElementCategory.Source)]
     [Bonsai.CombinatorAttribute(MethodName="Generate")]
     public partial class HarpSyncInputConfiguration
@@ -1076,7 +1074,7 @@ namespace Aeon.Ephys
         public HarpSyncInputConfiguration()
         {
             _enable = true;
-            _source = OpenEphys.Onix1.HarpSyncSource.ClockAdapter;
+            _source = OpenEphys.Onix1.HarpSyncSource.Breakout;
         }
     
         protected HarpSyncInputConfiguration(HarpSyncInputConfiguration other)
@@ -1104,12 +1102,12 @@ namespace Aeon.Ephys
         }
     
         /// <summary>
-        /// The physical input the Harp synchronisation signal arrives on.
+        /// The physical input that receives the Harp synchronization signal.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("source")]
         [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
         [YamlDotNet.Serialization.YamlMemberAttribute(Alias="source")]
-        [System.ComponentModel.DescriptionAttribute("The physical input the Harp synchronisation signal arrives on.")]
+        [System.ComponentModel.DescriptionAttribute("The physical input that receives the Harp synchronization signal.")]
         public OpenEphys.Onix1.HarpSyncSource Source
         {
             get
@@ -2877,12 +2875,11 @@ namespace Aeon.Ephys
         }
     
         /// <summary>
-        /// The delay following acquisition start before the clock becomes active, in seconds.
+        /// The delay after acquisition starts before the clock becomes active, in seconds.
         /// </summary>
         [Newtonsoft.Json.JsonPropertyAttribute("delay")]
         [YamlDotNet.Serialization.YamlMemberAttribute(Alias="delay")]
-        [System.ComponentModel.DescriptionAttribute("The delay following acquisition start before the clock becomes active, in seconds" +
-            ".")]
+        [System.ComponentModel.DescriptionAttribute("The delay after acquisition starts before the clock becomes active, in seconds.")]
         public double Delay
         {
             get
@@ -2930,11 +2927,10 @@ namespace Aeon.Ephys
 
 
     /// <summary>
-    /// Represents the acquisition settings of a polled BNO055 inertial measurement unit.
+    /// Represents the settings of a polled BNO055 inertial measurement unit.
     /// </summary>
     [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.11.1.0 (Newtonsoft.Json v13.0.0.0, YamlDotNet v16.0.0.0)")]
-    [System.ComponentModel.DescriptionAttribute("Represents the acquisition settings of a polled BNO055 inertial measurement unit." +
-        "")]
+    [System.ComponentModel.DescriptionAttribute("Represents the settings of a polled BNO055 inertial measurement unit.")]
     [Bonsai.WorkflowElementCategoryAttribute(Bonsai.ElementCategory.Source)]
     [Bonsai.CombinatorAttribute(MethodName="Generate")]
     public partial class PolledBno055Configuration

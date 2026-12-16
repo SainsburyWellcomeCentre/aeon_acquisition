@@ -5,7 +5,7 @@ from enum import StrEnum
 from bonsai.sgen import SchemaEnum, SchemaModel
 from pydantic import Field
 
-from swc.aeon.acquisition.harp import HarpCameraControllerGen2
+from swc.aeon import harp
 
 SGEN_NAMESPACE = "Aeon.Video"
 
@@ -23,7 +23,7 @@ class CameraControllerTrigger(SchemaModel):
     frequency: int = Field(default=50, description="The frequency of the camera TTL trigger.")
 
 
-class CameraController(HarpCameraControllerGen2):
+class CameraController(harp.CameraControllerGen2):
     """Represents synchronized trigger generation for a set of cameras."""
 
     triggers: dict[TriggerName, CameraControllerTrigger] = Field(

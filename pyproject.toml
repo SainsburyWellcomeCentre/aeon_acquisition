@@ -8,8 +8,7 @@ dynamic = ["version"]
 requires-python = ">=3.11"
 description = "Configuration models for the Project Aeon acquisition packages."
 authors = [
-  { name = "Sainsbury Wellcome Centre" },
-  { name = "Goncalo Lopes", email = "g.lopes@neurogears.org" },
+  { name = "Sainsbury Wellcome Centre", email = "swc-aeon@ucl.ac.uk" },
 ]
 license = "BSD-3-Clause"
 license-files = ["LICENSE"]
@@ -24,6 +23,7 @@ classifiers = [
 ]
 dependencies = [
   "bonsai-sgen>=0.11.1",
+  "harp-whoami>=0.1.0",
 ]
 
 [project.urls]
@@ -45,13 +45,14 @@ where = ["src"]
 include = ["swc*"]
 
 [tool.bonsai-sgen]
-modules = ["swc.aeon.acquisition"]
+modules = ["swc.aeon.environment", "swc.aeon.ephys", "swc.aeon.foraging", "swc.aeon.video"]
 output = "src/{namespace}"
 serializer = ["json", "yaml"]
 
 [tool.ruff]
 line-length = 108
 include = ["src/swc/**/*.py"]
+namespace-packages = ["src/swc"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "D", "UP", "B"]

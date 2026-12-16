@@ -68,10 +68,9 @@ namespace Aeon.Tests
         }
 
         [TestMethod]
-        public void DevicesAssignedBeforePortDeriveAddressAndName()
+        public void ConversionKeepsDeviceAddressesAndNames()
         {
-            // The converted devices are assigned before the port and group name, so the headstage
-            // addresses and names them itself, identically to the devices they replaced.
+            // Converted devices get the addresses and names of a headstage configured directly.
             var reference = new ConfigureHeadstageNeuropixelsV2e();
             reference.Name = "Headstage";
             reference.Port = PortName.PortB;

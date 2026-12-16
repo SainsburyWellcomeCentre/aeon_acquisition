@@ -132,15 +132,18 @@ namespace Aeon.Tests
         }
 
         [TestMethod]
-        public void DefaultsEnableMemoryMonitorAndKeepBoardName()
+        public void DefaultsMatchOnixBreakoutBoardWithMemoryMonitorEnabled()
         {
-            // The memory monitor is off in ONIX by default, and the OnixMemoryUsage subject and
-            // its alert are silent without it. The board name is not configurable, since the
-            // monitoring workflows ask for its devices by name.
+            // The converted defaults match a breakout board configured directly in ONIX, except that
+            // the memory monitor is enabled.
+            var reference = CreateReference();
             var breakout = CreateConverted();
+            Assert.AreEqual(reference.Heartbeat.BeatsPerSecond, breakout.Heartbeat.BeatsPerSecond);
+            Assert.AreEqual(reference.HarpInput.Source, breakout.HarpInput.Source);
             Assert.IsTrue(breakout.MemoryMonitor.Enable);
+            Assert.AreEqual(reference.MemoryMonitor.SamplesPerSecond, breakout.MemoryMonitor.SamplesPerSecond);
             Assert.AreEqual(BreakoutBoardConfiguration.BreakoutBoardName, breakout.Name);
-            Assert.AreEqual(CreateReference().Name, breakout.Name);
+            Assert.AreEqual(reference.Name, breakout.Name);
         }
 
         [TestMethod]
