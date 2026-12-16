@@ -20,7 +20,6 @@
       <Expression xsi:type="ExternalizedMapping">
         <Property Name="LogName" />
         <Property Name="Extension" />
-        <Property Name="GroupKeyFormat" />
       </Expression>
       <Expression xsi:type="Combinator">
         <Combinator xsi:type="aeon:FormatChunkFileName">
