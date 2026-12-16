@@ -37,7 +37,13 @@ namespace Aeon.Acquisition
             return Process(source, FormatChunkKey);
         }
 
-        public IObservable<string> Process<TGroupKey>(IObservable<ChunkTime<TGroupKey>> source)
+        public IObservable<string> Process<TGroupKey>(IObservable<ChunkGroup<DateTime, TGroupKey>> source)
+        {
+            var groupKeyFormat = GroupKeyFormat;
+            return Process(source, key => $"{FormatGroupKey(groupKeyFormat, key.GroupKey)}_{FormatChunkKey(key.ChunkKey)}");
+        }
+
+        public IObservable<string> Process<TGroupKey>(IObservable<ChunkGroup<int, TGroupKey>> source)
         {
             var groupKeyFormat = GroupKeyFormat;
             return Process(source, key => $"{FormatGroupKey(groupKeyFormat, key.GroupKey)}_{FormatChunkKey(key.ChunkKey)}");
@@ -65,7 +71,7 @@ namespace Aeon.Acquisition
             }
         }
 
-        static string FormatGroupKey(string groupKeyFormat, object groupKey)
+        static string FormatGroupKey<TGroupKey>(string groupKeyFormat, TGroupKey groupKey)
         {
             return string.IsNullOrEmpty(groupKeyFormat)
                 ? Convert.ToString(groupKey, CultureInfo.InvariantCulture)
