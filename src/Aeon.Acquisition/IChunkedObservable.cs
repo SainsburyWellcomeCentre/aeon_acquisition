@@ -1,13 +1,12 @@
-﻿using System;
-using System.Reactive.Linq;
+﻿using System.Reactive.Linq;
 
 namespace Aeon.Acquisition
 {
-    public interface IChunkedObservable<out TElement> : IGroupedObservable<DateTime, TElement>
+    public interface IChunkedObservable<out TChunkKey, out TElement> : IGroupedObservable<TChunkKey, TElement>
     {
     }
 
-    public interface IChunkedObservable<TGroupKey, out TElement> : IGroupedObservable<ChunkTime<TGroupKey>, TElement>
+    public interface IChunkedObservable<TChunkKey, TGroupKey, out TElement> : IChunkedObservable<ChunkGroup<TChunkKey, TGroupKey>, TElement>
     {
     }
 }

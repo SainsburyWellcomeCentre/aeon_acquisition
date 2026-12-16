@@ -18,14 +18,11 @@ namespace Aeon.Acquisition
         [Description("The path of the folder where the log folders are created.")]
         public string PathPrefix { get; set; }
 
-        [Description("The base name of the log file.")]
+        [Description("The base name of the log file, optionally formatted with the group key of each chunk.")]
         public string LogName { get; set; }
 
         [Description("The file extension.")]
         public string Extension { get; set; }
-
-        [Description("The optional composite format string used to format the group key of each chunk.")]
-        public string GroupKeyFormat { get; set; }
 
         public IObservable<string> Process(IObservable<DateTime> source)
         {
@@ -37,10 +34,14 @@ namespace Aeon.Acquisition
             return Process(source, FormatChunkKey);
         }
 
-        public IObservable<string> Process<TGroupKey>(IObservable<ChunkTime<TGroupKey>> source)
+        public IObservable<string> Process<TGroupKey>(IObservable<ChunkGroup<DateTime, TGroupKey>> source)
         {
-            var groupKeyFormat = GroupKeyFormat;
-            return Process(source, key => $"{FormatGroupKey(groupKeyFormat, key.GroupKey)}_{FormatChunkKey(key.ChunkKey)}");
+            return Process(source, key => key.GroupKey, key => FormatChunkKey(key.ChunkKey));
+        }
+
+        public IObservable<string> Process<TGroupKey>(IObservable<ChunkGroup<int, TGroupKey>> source)
+        {
+            return Process(source, key => key.GroupKey, key => FormatChunkKey(key.ChunkKey));
         }
 
         IObservable<string> Process<TSource>(IObservable<TSource> source, Func<TSource, string> chunkNameSelector)
@@ -49,7 +50,33 @@ namespace Aeon.Acquisition
             var logName = LogName;
             var extension = Extension;
             ValidateSettings(pathPrefix, logName);
-            return source.Select(value => GetFileName(pathPrefix, logName, chunkNameSelector(value), extension));
+            if (HasGroupKeyPlaceholder(logName))
+            {
+                throw new InvalidOperationException("The log name refers to a group key, but the chunks have no group key.");
+            }
+
+            var folderName = GetFolderName(logName);
+            return source.Select(value => GetFileName(pathPrefix, folderName, logName, chunkNameSelector(value), extension));
+        }
+
+        IObservable<string> Process<TSource, TGroupKey>(
+            IObservable<TSource> source,
+            Func<TSource, TGroupKey> groupKeySelector,
+            Func<TSource, string> chunkNameSelector)
+        {
+            var pathPrefix = PathPrefix;
+            var logName = LogName;
+            var extension = Extension;
+            ValidateSettings(pathPrefix, logName);
+            var folderFormat = GetFolderName(logName);
+            var nameFormat = HasGroupKeyPlaceholder(logName) ? logName : logName + "_{0}";
+            return source.Select(value =>
+            {
+                var groupKey = groupKeySelector(value);
+                var folderName = string.Format(CultureInfo.InvariantCulture, folderFormat, groupKey);
+                var name = string.Format(CultureInfo.InvariantCulture, nameFormat, groupKey);
+                return GetFileName(pathPrefix, folderName, name, chunkNameSelector(value), extension);
+            });
         }
 
         static void ValidateSettings(string pathPrefix, string logName)
@@ -65,11 +92,15 @@ namespace Aeon.Acquisition
             }
         }
 
-        static string FormatGroupKey(string groupKeyFormat, object groupKey)
+        static bool HasGroupKeyPlaceholder(string logName)
         {
-            return string.IsNullOrEmpty(groupKeyFormat)
-                ? Convert.ToString(groupKey, CultureInfo.InvariantCulture)
-                : string.Format(CultureInfo.InvariantCulture, groupKeyFormat, groupKey);
+            const string Marker = "\0";
+            return string.Format(CultureInfo.InvariantCulture, logName, Marker).Contains(Marker);
+        }
+
+        static string GetFolderName(string logName)
+        {
+            return logName.Split(FolderSeparator, StringSplitOptions.RemoveEmptyEntries).FirstOrDefault() ?? logName;
         }
 
         static string FormatChunkKey(DateTime time)
@@ -82,10 +113,9 @@ namespace Aeon.Acquisition
             return index.ToString(CultureInfo.InvariantCulture);
         }
 
-        static string GetFileName(string pathPrefix, string logName, string chunkName, string extension)
+        static string GetFileName(string pathPrefix, string folderName, string name, string chunkName, string extension)
         {
-            var folderName = logName.Split(FolderSeparator, StringSplitOptions.RemoveEmptyEntries).FirstOrDefault() ?? logName;
-            var fileName = $"{logName}_{chunkName}";
+            var fileName = $"{name}_{chunkName}";
             if (!string.IsNullOrEmpty(extension))
             {
                 fileName = $"{fileName}.{extension}";
