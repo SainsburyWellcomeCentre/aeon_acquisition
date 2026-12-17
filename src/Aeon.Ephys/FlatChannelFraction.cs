@@ -7,8 +7,8 @@ using System.Reactive.Linq;
 namespace Aeon.Ephys
 {
     /// <summary>
-    /// Represents an operator that computes the fraction of channels in each input
-    /// matrix whose standard deviation is at or below a threshold.
+    /// Represents an operator that computes the fraction of channels in each input matrix whose
+    /// standard deviation is at or below the specified threshold.
     /// </summary>
     [Combinator]
     [Description("Computes the fraction of channels in each input matrix whose standard deviation is at or below the specified threshold.")]
@@ -16,15 +16,15 @@ namespace Aeon.Ephys
     public class FlatChannelFraction
     {
         /// <summary>
-        /// Gets or sets the standard deviation at or below which a channel is considered
-        /// flat. Zero detects only constant channels.
+        /// Gets or sets the standard deviation at or below which a channel is considered flat.
+        /// Zero detects only constant channels.
         /// </summary>
         [Description("The standard deviation at or below which a channel is considered flat. Zero detects only constant channels.")]
         public double MinimumStandardDeviation { get; set; }
 
         /// <summary>
-        /// Computes the fraction of flat channels in each matrix of an observable
-        /// sequence, taking rows as channels and columns as samples.
+        /// Computes the fraction of flat channels in each matrix of an observable sequence, where
+        /// rows are channels and columns are samples.
         /// </summary>
         /// <param name="source">The sequence of sample matrices.</param>
         /// <returns>

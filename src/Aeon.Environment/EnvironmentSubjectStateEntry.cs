@@ -13,16 +13,36 @@ using System.Xml.Serialization;
 
 namespace Aeon.Environment
 {
+    /// <summary>
+    /// Represents the editable state of a subject in an environment.
+    /// </summary>
     [TypeDescriptionProvider(typeof(EntryTypeDescriptionProvider))]
     public class EnvironmentSubjectStateEntry
     {
+        /// <summary>
+        /// Gets or sets the unique identifier of the subject.
+        /// </summary>
         [TypeConverter(typeof(EntryIdConverter))]
         public string Id { get; set; } = string.Empty;
 
+        /// <summary>
+        /// Gets or sets the reference weight of the subject.
+        /// </summary>
         public float ReferenceWeight { get; set; }
 
+        /// <summary>
+        /// Gets or sets the measured weight of the subject.
+        /// </summary>
         public float Weight { get; set; }
 
+        /// <summary>
+        /// Gets or sets the type of change in subject state that the entry is edited for.
+        /// </summary>
+        /// <remarks>
+        /// When the change type is <see cref="EnvironmentSubjectChangeType.Exit"/>, the
+        /// <see cref="Id"/> and <see cref="ReferenceWeight"/> properties are read-only in the
+        /// property editor.
+        /// </remarks>
         [XmlIgnore]
         [Browsable(false)]
         public EnvironmentSubjectChangeType Type { get; set; }

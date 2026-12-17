@@ -7,14 +7,31 @@ using MathNet.Numerics;
 
 namespace Aeon.Environment
 {
+    /// <summary>
+    /// Represents an operator that calculates a linear regression filter over a sliding window
+    /// of weights.
+    /// </summary>
     [Combinator]
     [Description("Calculates a linear regression filter over a sliding window of weights.")]
     [WorkflowElementCategory(ElementCategory.Transform)]
     public class WeightFilter
     {
+        /// <summary>
+        /// Gets or sets the number of samples in the sliding window.
+        /// </summary>
         [Description("The number of samples in the sliding window.")]
         public int Count { get; set; } = 10;
 
+        /// <summary>
+        /// Calculates a linear regression filter over a sliding window of weights in the
+        /// sequence.
+        /// </summary>
+        /// <param name="source">The sequence of weight measurements to filter.</param>
+        /// <returns>
+        /// A sequence of filtered weight measurements, one for each full window of
+        /// <see cref="Count"/> consecutive measurements. The confidence of each filtered
+        /// measurement decreases as the slope of the regression line increases.
+        /// </returns>
         public IObservable<WeightMeasurement> Process(IObservable<WeightMeasurement> source)
         {
             return source

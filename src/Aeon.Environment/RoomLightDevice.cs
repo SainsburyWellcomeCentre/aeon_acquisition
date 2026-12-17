@@ -12,12 +12,19 @@ using Bonsai.IO.Ports;
 
 namespace Aeon.Environment
 {
+    /// <summary>
+    /// Represents an operator that creates and configures a connection to the room light
+    /// controller over Brainboxes Ethernet to Serial.
+    /// </summary>
     [Combinator]
     [Description("Creates and configures a connection to the room light controller over Brainboxes Ethernet to Serial.")]
     public class RoomLightDevice
     {
         readonly CreateSerialPort serialPort = new();
 
+        /// <summary>
+        /// Gets or sets the name of the room light controller serial port.
+        /// </summary>
         [TypeConverter(typeof(SerialPortNameConverter))]
         [Description("The name of the room light controller serial port.")]
         public string PortName
@@ -26,10 +33,17 @@ namespace Aeon.Environment
             set { serialPort.PortName = value; }
         }
 
+        /// <summary>
+        /// Gets or sets the delay between each message sent to the room light controller
+        /// serial port.
+        /// </summary>
         [XmlIgnore]
         [Description("The delay between each message sent to the room light controller serial port.")]
         public TimeSpan MessageDelay { get; set; }
 
+        /// <summary>
+        /// Gets or sets an XML representation of the message delay for serialization.
+        /// </summary>
         [Browsable(false)]
         [XmlElement(nameof(MessageDelay))]
         public string MessageDelayXml
@@ -52,6 +66,18 @@ namespace Aeon.Environment
             }
         }
 
+        /// <summary>
+        /// Sends each room light message in the sequence to the room light controller.
+        /// </summary>
+        /// <param name="source">The sequence of room light messages to send.</param>
+        /// <returns>
+        /// A sequence of room light messages, where each message is emitted after it is sent
+        /// to the room light controller.
+        /// </returns>
+        /// <remarks>
+        /// Messages with a negative value are not sent to the room light controller, but the
+        /// result sequence still emits them.
+        /// </remarks>
         public IObservable<RoomLightMessage> Process(IObservable<RoomLightMessage> source)
         {
             return serialPort.Generate().SelectMany(serial =>

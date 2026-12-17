@@ -6,6 +6,9 @@ using Bonsai.Design;
 
 namespace Aeon.Environment
 {
+    /// <summary>
+    /// Represents a control for displaying and editing the list of subjects in an environment.
+    /// </summary>
     public partial class EnvironmentSubjectStateControl : UserControl
     {
         readonly ColumnHeader idHeader;
@@ -15,6 +18,16 @@ namespace Aeon.Environment
         AddState addState;
         ViewState viewState;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="EnvironmentSubjectStateControl"/> class
+        /// with the specified subject state operator and service provider.
+        /// </summary>
+        /// <param name="source">
+        /// The operator that emits the subject events entered in the control.
+        /// </param>
+        /// <param name="provider">
+        /// The service provider used by the editor of subject properties.
+        /// </param>
         public EnvironmentSubjectStateControl(EnvironmentSubjectState source, IServiceProvider provider)
         {
             Source = source ?? throw new ArgumentNullException(nameof(source));
@@ -27,8 +40,16 @@ namespace Aeon.Environment
             propertyGrid.Site = new EditorSite(this);
         }
 
+        /// <summary>
+        /// Gets the operator that emits the subject events entered in the control.
+        /// </summary>
         public EnvironmentSubjectState Source { get; }
 
+        /// <summary>
+        /// Adds the specified subject to the list of active subjects, if no subject with the
+        /// same identifier is already in the list.
+        /// </summary>
+        /// <param name="metadata">The state of the subject to add.</param>
         public void AddSubject(EnvironmentSubjectStateEntry metadata)
         {
             if (subjectListView.Items.ContainsKey(metadata.Id))
@@ -43,6 +64,10 @@ namespace Aeon.Environment
             idHeader.AutoResize(ColumnHeaderAutoResizeStyle.ColumnContent);
         }
 
+        /// <summary>
+        /// Removes the subject with the specified identifier from the list of active subjects.
+        /// </summary>
+        /// <param name="id">The unique identifier of the subject to remove.</param>
         public void RemoveSubject(string id)
         {
             subjectListView.Items.RemoveByKey(id);

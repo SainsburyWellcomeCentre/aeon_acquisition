@@ -7,14 +7,36 @@ using System.Threading.Tasks;
 
 namespace Aeon.Acquisition
 {
+    /// <summary>
+    /// Represents an operator that sends a message card to the specified incoming webhook.
+    /// </summary>
     [Combinator]
     [Description("Sends a message card to the specified incoming webhook.")]
     [WorkflowElementCategory(ElementCategory.Sink)]
     public class SendMessageCard
     {
+        /// <summary>
+        /// Gets or sets the address of the incoming webhook to which to send the card.
+        /// </summary>
         [Description("The address of the incoming webhook to which to send the card.")]
         public string Address { get; set; }
 
+        /// <summary>
+        /// Sends a message card with the text of each element in the <paramref name="source"/>
+        /// sequence to the incoming webhook.
+        /// </summary>
+        /// <typeparam name="TSource">
+        /// The type of the elements in the <paramref name="source"/> sequence.
+        /// </typeparam>
+        /// <param name="source">The sequence of values to send as message cards.</param>
+        /// <returns>
+        /// A sequence that is identical to the <paramref name="source"/> sequence but where there
+        /// is an additional side effect of sending a message card for each element.
+        /// </returns>
+        /// <remarks>
+        /// Each card is sent in the background. The sequence does not wait for the request to
+        /// complete, and request errors do not terminate the sequence.
+        /// </remarks>
         public IObservable<TSource> Process<TSource>(IObservable<TSource> source)
         {
             return source.Do(value => Task.Run(() =>

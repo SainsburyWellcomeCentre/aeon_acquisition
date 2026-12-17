@@ -2,6 +2,18 @@
 
 public partial class Headstage64Configuration
 {
+    /// <summary>
+    /// Converts the specified <see cref="Headstage64Configuration"/> into the ONIX operator that
+    /// configures a 64-channel headstage.
+    /// </summary>
+    /// <param name="value">The configuration to convert.</param>
+    /// <returns>
+    /// An ONIX operator that configures the 64-channel headstage with the settings in
+    /// <paramref name="value"/>.
+    /// </returns>
+    /// <exception cref="System.ArgumentOutOfRangeException">
+    /// A stimulator delay, duration, interval, or count in <paramref name="value"/> is negative.
+    /// </exception>
     public static explicit operator OpenEphys.Onix1.ConfigureHeadstage64(Headstage64Configuration value)
     {
         return new OpenEphys.Onix1.ConfigureHeadstage64

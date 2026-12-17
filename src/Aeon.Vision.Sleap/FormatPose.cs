@@ -8,17 +8,43 @@ using Bonsai.Harp;
 
 namespace Aeon.Vision.Sleap
 {
+    /// <summary>
+    /// Represents an operator that converts a timestamped pose collection into a sequence of Harp
+    /// messages.
+    /// </summary>
     [Combinator]
     [Description("Converts a timestamped pose collection into a sequence of Harp messages.")]
     [WorkflowElementCategory(ElementCategory.Transform)]
     public class FormatPose
     {
+        /// <summary>
+        /// Gets or sets the address of the formatted Harp message.
+        /// </summary>
         [Description("The address of the formatted Harp message.")]
         public int Address { get; set; } = 255;
 
+        /// <summary>
+        /// Gets or sets an optional value to override or set the identity index returned by the
+        /// source pose.
+        /// </summary>
+        /// <remarks>
+        /// When formatting a pose collection, the index of each pose in the collection is added to
+        /// this value.
+        /// </remarks>
         [Description("Optional value to override or set the identity index returned by the source pose.")]
         public int? IdentityIndex { get; set; }
 
+        /// <summary>
+        /// Converts each timestamped pose identity into a Harp message.
+        /// </summary>
+        /// <param name="source">
+        /// The sequence of timestamped pose identities to convert.
+        /// </param>
+        /// <returns>
+        /// A sequence of <see cref="HarpMessage"/> objects, one for each pose identity in the
+        /// <paramref name="source"/> sequence, with the identity index, the identity scores, and
+        /// the position and confidence of the centroid and each body part.
+        /// </returns>
         public IObservable<HarpMessage> Process(IObservable<Timestamped<PoseIdentity>> source)
         {
             return source.Select(payload =>
@@ -46,6 +72,17 @@ namespace Aeon.Vision.Sleap
             });
         }
 
+        /// <summary>
+        /// Converts each pose identity in every timestamped collection into a separate Harp message.
+        /// </summary>
+        /// <param name="source">
+        /// The sequence of timestamped pose identity collections to convert.
+        /// </param>
+        /// <returns>
+        /// A sequence of <see cref="HarpMessage"/> objects, one for each pose identity in every
+        /// collection in the <paramref name="source"/> sequence, with the identity index, the
+        /// identity scores, and the position and confidence of the centroid and each body part.
+        /// </returns>
         public IObservable<HarpMessage> Process(IObservable<Timestamped<PoseIdentityCollection>> source)
         {
             return source.SelectMany(payload =>
@@ -78,6 +115,17 @@ namespace Aeon.Vision.Sleap
             });
         }
 
+        /// <summary>
+        /// Converts each timestamped pose into a Harp message.
+        /// </summary>
+        /// <param name="source">
+        /// The sequence of timestamped poses to convert.
+        /// </param>
+        /// <returns>
+        /// A sequence of <see cref="HarpMessage"/> objects, one for each pose in the
+        /// <paramref name="source"/> sequence, with the identity index followed by the position and
+        /// confidence of the centroid and each body part.
+        /// </returns>
         public IObservable<HarpMessage> Process(IObservable<Timestamped<Pose>> source)
         {
             return source.Select(payload =>
@@ -101,6 +149,17 @@ namespace Aeon.Vision.Sleap
             });
         }
 
+        /// <summary>
+        /// Converts each pose in every timestamped collection into a separate Harp message.
+        /// </summary>
+        /// <param name="source">
+        /// The sequence of timestamped pose collections to convert.
+        /// </param>
+        /// <returns>
+        /// A sequence of <see cref="HarpMessage"/> objects, one for each pose in every collection
+        /// in the <paramref name="source"/> sequence, with the identity index followed by the
+        /// position and confidence of the centroid and each body part.
+        /// </returns>
         public IObservable<HarpMessage> Process(IObservable<Timestamped<PoseCollection>> source)
         {
             return source.SelectMany(payload =>

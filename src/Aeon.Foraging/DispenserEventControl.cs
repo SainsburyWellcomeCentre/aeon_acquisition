@@ -3,10 +3,21 @@ using System.Windows.Forms;
 
 namespace Aeon.Foraging
 {
+    /// <summary>
+    /// Represents a control for sending event commands to a dispenser and displaying its
+    /// estimated number of units.
+    /// </summary>
     public partial class DispenserEventControl : UserControl
     {
         int currentValue;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DispenserEventControl"/> class.
+        /// </summary>
+        /// <param name="source">
+        /// The <see cref="DispenserController"/> operator receiving the event commands sent
+        /// by the control.
+        /// </param>
         public DispenserEventControl(DispenserController source)
         {
             Source = source ?? throw new ArgumentNullException(nameof(source));
@@ -19,8 +30,15 @@ namespace Aeon.Foraging
             }
         }
 
+        /// <summary>
+        /// Gets the <see cref="DispenserController"/> operator receiving the event commands
+        /// sent by the control.
+        /// </summary>
         public DispenserController Source { get; }
 
+        /// <summary>
+        /// Gets or sets the estimated number of units in the dispenser displayed by the control.
+        /// </summary>
         public int Value
         {
             get { return currentValue; }

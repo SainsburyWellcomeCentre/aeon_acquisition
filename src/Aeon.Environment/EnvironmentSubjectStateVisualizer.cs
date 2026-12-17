@@ -6,10 +6,15 @@ using Bonsai.Harp;
 
 namespace Aeon.Environment
 {
+    /// <summary>
+    /// Provides a type visualizer for displaying and editing the list of subjects in an
+    /// environment.
+    /// </summary>
     public class EnvironmentSubjectStateVisualizer : DialogTypeVisualizer
     {
         EnvironmentSubjectStateControl control;
 
+        /// <inheritdoc/>
         public override void Load(IServiceProvider provider)
         {
             var context = (ITypeVisualizerContext)provider.GetService(typeof(ITypeVisualizerContext));
@@ -55,6 +60,7 @@ namespace Aeon.Environment
             }
         }
 
+        /// <inheritdoc/>
         public override void Show(object value)
         {
             if (value is EnvironmentSubjectStateMetadata metadata)
@@ -67,6 +73,7 @@ namespace Aeon.Environment
             }
         }
 
+        /// <inheritdoc/>
         public override void Unload()
         {
             control.Dispose();

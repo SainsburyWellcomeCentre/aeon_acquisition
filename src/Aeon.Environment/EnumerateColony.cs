@@ -8,6 +8,10 @@ using MySqlConnector;
 
 namespace Aeon.Environment
 {
+    /// <summary>
+    /// Represents an operator that enumerates all records in the colony table for each MySQL
+    /// connection in the sequence.
+    /// </summary>
     [Description("Enumerates all records in the colony table for each MySQL connection in the sequence.")]
     public class EnumerateColony : Combinator<MySqlConnection, SubjectRecord>
     {
@@ -19,6 +23,15 @@ namespace Aeon.Environment
                 connection);
         }
 
+        /// <summary>
+        /// Enumerates all records in the colony table for each MySQL connection in the
+        /// sequence.
+        /// </summary>
+        /// <param name="source">The sequence of open MySQL connections to query.</param>
+        /// <returns>
+        /// A sequence of <see cref="SubjectRecord"/> objects, one for each subject in the
+        /// colony table.
+        /// </returns>
         public override IObservable<SubjectRecord> Process(IObservable<MySqlConnection> source)
         {
             return source.SelectMany(Query);

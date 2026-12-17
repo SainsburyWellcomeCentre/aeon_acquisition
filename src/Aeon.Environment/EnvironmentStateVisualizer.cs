@@ -6,10 +6,14 @@ using Bonsai.Harp;
 
 namespace Aeon.Environment
 {
+    /// <summary>
+    /// Provides a type visualizer for displaying and changing the state of an environment.
+    /// </summary>
     public class EnvironmentStateVisualizer : DialogTypeVisualizer
     {
         EnvironmentStateControl control;
 
+        /// <inheritdoc/>
         public override void Load(IServiceProvider provider)
         {
             var context = (ITypeVisualizerContext)provider.GetService(typeof(ITypeVisualizerContext));
@@ -30,6 +34,7 @@ namespace Aeon.Environment
             }
         }
 
+        /// <inheritdoc/>
         public override void Show(object value)
         {
             if (value is EnvironmentStateMetadata metadata)
@@ -42,6 +47,7 @@ namespace Aeon.Environment
             }
         }
 
+        /// <inheritdoc/>
         public override void Unload()
         {
             control.Dispose();
