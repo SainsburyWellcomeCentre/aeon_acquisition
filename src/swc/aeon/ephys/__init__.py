@@ -201,7 +201,7 @@ class Headstage64Configuration(SchemaModel):
 
 
 class HarpSyncSource(SchemaEnum, StrEnum, sgen_typename="OpenEphys.Onix1.HarpSyncSource"):
-    """Specifies the physical input the Harp synchronisation signal arrives on."""
+    """Specifies the physical input that receives the Harp synchronization signal."""
 
     BREAKOUT = "Breakout"
     CLOCK_ADAPTER = "ClockAdapter"
@@ -218,7 +218,7 @@ class NeuropixelsV2ReferenceSource(
 
 
 class Bno055AxisMap(SchemaEnum, StrEnum, sgen_typename="OpenEphys.Onix1.Bno055AxisMap"):
-    """Specifies the axis order compensating for the mounting orientation of a BNO055 unit."""
+    """Specifies the axis order that compensates for how a BNO055 unit is mounted."""
 
     XYZ = "XYZ"
     XZY = "XZY"
@@ -229,7 +229,7 @@ class Bno055AxisMap(SchemaEnum, StrEnum, sgen_typename="OpenEphys.Onix1.Bno055Ax
 
 
 class Bno055AxisSign(SchemaEnum, StrEnum, sgen_typename="OpenEphys.Onix1.Bno055AxisSign"):
-    """Specifies an axis inverted to compensate for the mounting orientation of a BNO055 unit."""
+    """Specifies an axis inverted to compensate for how a BNO055 unit is mounted."""
 
     DEFAULT = "Default"
     MIRROR_Z = "MirrorZ"
@@ -284,7 +284,7 @@ class NeuropixelsV2BetaProbeConfiguration(SchemaModel):
 
 
 class PolledBno055Configuration(SchemaModel):
-    """Represents the acquisition settings of a polled BNO055 inertial measurement unit."""
+    """Represents the settings of a polled BNO055 inertial measurement unit."""
 
     enable: bool = Field(default=True, description="Specifies whether the unit produces data.")
     axis_map: Bno055AxisMap = Field(
@@ -368,12 +368,12 @@ class Headstage(SchemaUnion):
 
 
 class HarpSyncInputConfiguration(SchemaModel):
-    """Represents the acquisition settings of the breakout board Harp synchronisation input."""
+    """Represents the settings of the breakout board Harp synchronization input."""
 
     enable: bool = Field(default=True, description="Specifies whether sync events produce data.")
     source: HarpSyncSource = Field(
-        default=HarpSyncSource.CLOCK_ADAPTER,
-        description="The physical input the Harp synchronisation signal arrives on.",
+        default=HarpSyncSource.BREAKOUT,
+        description="The physical input that receives the Harp synchronization signal.",
     )
 
 
@@ -401,7 +401,7 @@ class AnalogIODirection(SchemaEnum, StrEnum, sgen_typename="OpenEphys.Onix1.Anal
 
 
 # The breakout board has twelve analog channels, each with its own range and direction.
-# They are modelled as two lists indexed by channel so a YAML file lists them in order.
+# They are modeled as two lists indexed by channel so a YAML file lists them in order.
 class AnalogIOConfiguration(SchemaModel):
     """Represents the acquisition settings of the breakout board analog IO channels."""
 
@@ -427,7 +427,7 @@ class DigitalIOConfiguration(SchemaModel):
     dead_time: float = Field(
         default=0,
         ge=0,
-        description="The dead time between digital event detections, in us, when sampling asynchronously.",
+        description="The dead time between digital event detections in asynchronous sampling, in us.",
     )
     sample_rate: float | None = Field(
         default=None,
@@ -447,12 +447,10 @@ class OutputClockConfiguration(SchemaModel):
     delay: float = Field(
         default=0,
         ge=0,
-        description="The delay following acquisition start before the clock becomes active, in seconds.",
+        description="The delay after acquisition starts before the clock becomes active, in seconds.",
     )
 
 
-# The memory monitor is off in ONIX by default. It is on here because the acquisition
-# workflows publish its data as OnixMemoryUsage and the backlog alert is silent without it.
 class MemoryMonitorConfiguration(SchemaModel):
     """Represents the acquisition settings of the breakout board memory monitor."""
 
@@ -462,8 +460,6 @@ class MemoryMonitorConfiguration(SchemaModel):
     )
 
 
-# The breakout board has no name field. Its device names are fixed to what the monitoring
-# workflows ask for, and it has no port, so nothing about its identity is configurable.
 class BreakoutBoardConfiguration(SchemaModel):
     """Represents the acquisition settings of the ONIX breakout board."""
 
@@ -481,7 +477,7 @@ class BreakoutBoardConfiguration(SchemaModel):
     )
     harp_input: HarpSyncInputConfiguration = Field(
         default=HarpSyncInputConfiguration(),
-        description="The settings of the Harp synchronisation input.",
+        description="The settings of the Harp synchronization input.",
     )
     memory_monitor: MemoryMonitorConfiguration = Field(
         default=MemoryMonitorConfiguration(), description="The settings of the memory monitor."
@@ -491,7 +487,7 @@ class BreakoutBoardConfiguration(SchemaModel):
 class EphysConfiguration(SchemaModel):
     """Represents the acquisition settings of an Aeon ephys rig."""
 
-    subject: str = Field(description="The ID of the implanted subject, naming its surgery record file.")
+    subject: str = Field(description="The ID of the implanted subject.")
     headstage: Headstage = Field(
         description="The settings of the connected headstage, selected by the type property."
     )

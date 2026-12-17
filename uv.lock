@@ -25,6 +25,18 @@ wheels = [
 ]
 
 [[package]]
+name = "harp-whoami"
+version = "0.1.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "pydantic" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/5e/4e/b642ee568f49bd069884a2262b5bcbfba7a3d3496b056b25bb8cdebb684b/harp_whoami-0.1.0.tar.gz", hash = "sha256:6b1113ba38b5699c05cb499f27f029960dc6caf5b57b296fc3ea802705b1387d", size = 86443, upload-time = "2026-11-23T22:00:14.369Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/77/b1/0faaa52a8cf9a9141b29432ae4aa209c7667bd303194e0120624e28435bb/harp_whoami-0.1.0-py3-none-any.whl", hash = "sha256:ec335062c86a46aea92877ccc6aafb77df27bc0444fb8a014c40e34efd60254a", size = 13254, upload-time = "2026-11-23T22:00:13.512Z" },
+]
+
+[[package]]
 name = "nodeenv"
 version = "1.11.0"
 source = { registry = "https://pypi.org/simple" }
@@ -224,6 +236,7 @@ name = "swc-aeon-acquisition"
 source = { editable = "." }
 dependencies = [
     { name = "bonsai-sgen" },
+    { name = "harp-whoami" },
 ]
 
 [package.dev-dependencies]
@@ -233,7 +246,10 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "bonsai-sgen", specifier = ">=0.11.1" }]
+requires-dist = [
+    { name = "bonsai-sgen", specifier = ">=0.11.1" },
+    { name = "harp-whoami", specifier = ">=0.1.0" },
+]
 
 [package.metadata.requires-dev]
 dev = [

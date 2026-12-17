@@ -79,7 +79,7 @@ namespace Aeon.Tests
         [TestMethod]
         public void MinimalYamlUsesDefaults()
         {
-            // A file naming only the headstage type gets every default, and the defaults leave
+            // A file listing only the headstage type gets every default, and the defaults leave
             // the stimulators disarmed and the lighthouse receivers off.
             var yaml = string.Join("\n",
                 "subject: BA-12345",
@@ -99,7 +99,7 @@ namespace Aeon.Tests
             Assert.IsFalse(device.TS4231.Enable);
             var breakout = (ConfigureBreakoutBoard)configuration.BreakoutBoard;
             Assert.IsTrue(breakout.MemoryMonitor.Enable);
-            Assert.AreEqual(HarpSyncSource.ClockAdapter, breakout.HarpInput.Source);
+            Assert.AreEqual(HarpSyncSource.Breakout, breakout.HarpInput.Source);
         }
 
         [TestMethod]

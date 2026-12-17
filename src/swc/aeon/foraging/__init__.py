@@ -5,12 +5,12 @@ from enum import StrEnum
 from bonsai.sgen import SchemaEnum, SchemaModel
 from pydantic import Field
 
-from swc.aeon.acquisition.harp import HarpOutputExpander
+from swc.aeon import harp
 
 SGEN_NAMESPACE = "Aeon.Foraging"
 
 
-class UndergroundFeeder(HarpOutputExpander):
+class UndergroundFeeder(harp.OutputExpander):
     """Represents control and acquisition functionality for an underground feeder module."""
 
     pellet_delivery_retry_count: int = Field(

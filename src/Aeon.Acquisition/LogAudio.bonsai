@@ -38,7 +38,7 @@
         <rx:KeySelector>Key</rx:KeySelector>
       </Expression>
       <Expression xsi:type="ExternalizedMapping">
-        <Property Name="LogName" Description="The base name of the video log, without extension." />
+        <Property Name="LogName" Description="The base name of the audio log, without extension." />
         <Property Name="SampleRate" />
       </Expression>
       <Expression xsi:type="rx:CreateObservable">
