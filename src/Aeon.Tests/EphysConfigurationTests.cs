@@ -30,7 +30,6 @@ namespace Aeon.Tests
             // The discriminator selects the headstage, and every setting reaches the ONIX
             // devices the configuration converts into.
             var yaml = string.Join("\n",
-                "subject: BA-12345",
                 "headstage:",
                 "  type: NeuropixelsV2eConfiguration",
                 "  port: PortB",
@@ -53,7 +52,6 @@ namespace Aeon.Tests
                 "    samplesPerSecond: 5");
 
             var configuration = Deserialize(yaml);
-            Assert.AreEqual("BA-12345", configuration.Subject);
             var headstage = configuration.Headstage as NeuropixelsV2eConfiguration;
             Assert.IsNotNull(headstage);
             Assert.AreEqual(PortName.PortB, headstage.Port);
@@ -82,7 +80,6 @@ namespace Aeon.Tests
             // A file listing only the headstage type gets every default, and the defaults leave
             // the stimulators disarmed and the lighthouse receivers off.
             var yaml = string.Join("\n",
-                "subject: BA-12345",
                 "headstage:",
                 "  type: Headstage64Configuration");
 
@@ -108,7 +105,6 @@ namespace Aeon.Tests
             // The generated constructors fill each analog list with twelve defaults. A file
             // listing all twelve channels must replace those entries rather than add to them.
             var yaml = string.Join("\n",
-                "subject: BA-12345",
                 "headstage:",
                 "  type: Headstage64Configuration",
                 "breakoutBoard:",
@@ -147,7 +143,6 @@ namespace Aeon.Tests
         public void BetaYamlCarriesLedSettings()
         {
             var yaml = string.Join("\n",
-                "subject: BA-12345",
                 "headstage:",
                 "  type: NeuropixelsV2eBetaConfiguration",
                 "  trackingLed: true",

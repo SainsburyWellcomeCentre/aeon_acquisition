@@ -487,7 +487,6 @@ class BreakoutBoardConfiguration(SchemaModel):
 class EphysConfiguration(SchemaModel):
     """Represents the acquisition settings of an Aeon ephys rig."""
 
-    subject: str = Field(description="The ID of the implanted subject.")
     headstage: Headstage = Field(
         description="The settings of the connected headstage, selected by the type property."
     )
