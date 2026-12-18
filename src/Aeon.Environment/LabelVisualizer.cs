@@ -6,6 +6,9 @@ using Bonsai.Expressions;
 
 namespace Aeon.Environment
 {
+    /// <summary>
+    /// Provides a type visualizer that displays values as text labels of configurable size.
+    /// </summary>
     public class LabelVisualizer : DialogTypeVisualizer
     {
         const int AutoScaleHeight = 13;
@@ -14,12 +17,14 @@ namespace Aeon.Environment
         TextBox textBox;
         UserControl textPanel;
 
+        /// <inheritdoc/>
         public override void Show(object value)
         {
             value = value ?? string.Empty;
             textBox.Text = value.ToString().ReplaceLineEndings();
         }
 
+        /// <inheritdoc/>
         public override void Load(IServiceProvider provider)
         {
             var context = (ITypeVisualizerContext)provider.GetService(typeof(ITypeVisualizerContext));
@@ -65,6 +70,7 @@ namespace Aeon.Environment
             }
         }
 
+        /// <inheritdoc/>
         public override void Unload()
         {
             textBox.Dispose();

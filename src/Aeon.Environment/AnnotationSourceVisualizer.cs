@@ -5,10 +5,15 @@ using System.Windows.Forms;
 
 namespace Aeon.Environment
 {
+    /// <summary>
+    /// Provides a type visualizer for entering manual annotations and alerts about the
+    /// experiment.
+    /// </summary>
     public class AnnotationSourceVisualizer : DialogTypeVisualizer
     {
         AnnotationControl control;
 
+        /// <inheritdoc/>
         public override void Load(IServiceProvider provider)
         {
             var context = (ITypeVisualizerContext)provider.GetService(typeof(ITypeVisualizerContext));
@@ -25,10 +30,12 @@ namespace Aeon.Environment
             }
         }
 
+        /// <inheritdoc/>
         public override void Show(object value)
         {
         }
 
+        /// <inheritdoc/>
         public override void Unload()
         {
             if (control != null)

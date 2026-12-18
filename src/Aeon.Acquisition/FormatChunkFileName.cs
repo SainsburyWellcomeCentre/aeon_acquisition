@@ -8,6 +8,14 @@ using System.Reactive.Linq;
 
 namespace Aeon.Acquisition
 {
+    /// <summary>
+    /// Represents an operator that formats the path of the log file for each acquisition chunk.
+    /// </summary>
+    /// <remarks>
+    /// The path of each log file combines the path prefix, the log folder, and a file name made of
+    /// the log name, the formatted chunk key, and the file extension, with an underscore between
+    /// the log name and the chunk key.
+    /// </remarks>
     [Combinator]
     [Description("Formats the path of the log file for each acquisition chunk.")]
     [WorkflowElementCategory(ElementCategory.Transform)]
@@ -15,30 +23,82 @@ namespace Aeon.Acquisition
     {
         static readonly char[] FolderSeparator = { '_' };
 
+        /// <summary>
+        /// Gets or sets the path of the folder where the log folders are created.
+        /// </summary>
         [Description("The path of the folder where the log folders are created.")]
         public string PathPrefix { get; set; }
 
+        /// <summary>
+        /// Gets or sets the base name of the log file, optionally formatted with the group key of
+        /// each chunk.
+        /// </summary>
+        /// <remarks>
+        /// The log folder takes the part of the log name before the first underscore, taken from
+        /// the log name before the group key is formatted into it, so the position of the group key
+        /// relative to the first underscore decides between a folder per group and one shared
+        /// folder. If the log name does not refer to the group key, the group key is added after
+        /// the log name, separated by an underscore. For chunks without a group key, the log name
+        /// must not refer to a group key.
+        /// </remarks>
         [Description("The base name of the log file, optionally formatted with the group key of each chunk.")]
         public string LogName { get; set; }
 
+        /// <summary>
+        /// Gets or sets the file extension.
+        /// </summary>
         [Description("The file extension.")]
         public string Extension { get; set; }
 
+        /// <summary>
+        /// Formats the path of the log file for each chunk key in the <paramref name="source"/>
+        /// sequence.
+        /// </summary>
+        /// <param name="source">
+        /// The sequence of chunk keys, where each key is the start time of a chunk.
+        /// </param>
+        /// <returns>A sequence of strings with the path of the log file for each chunk.</returns>
         public IObservable<string> Process(IObservable<DateTime> source)
         {
             return Process(source, FormatChunkKey);
         }
 
+        /// <summary>
+        /// Formats the path of the log file for each chunk key in the <paramref name="source"/>
+        /// sequence.
+        /// </summary>
+        /// <param name="source">
+        /// The sequence of chunk keys, where each key is the index of a chunk.
+        /// </param>
+        /// <returns>A sequence of strings with the path of the log file for each chunk.</returns>
         public IObservable<string> Process(IObservable<int> source)
         {
             return Process(source, FormatChunkKey);
         }
 
+        /// <summary>
+        /// Formats the path of the log file for each chunk group in the <paramref name="source"/>
+        /// sequence.
+        /// </summary>
+        /// <typeparam name="TGroupKey">The type of the key that identifies each group.</typeparam>
+        /// <param name="source">
+        /// The sequence of chunk groups, where each chunk key is the start time of a chunk.
+        /// </param>
+        /// <returns>A sequence of strings with the path of the log file for each chunk.</returns>
         public IObservable<string> Process<TGroupKey>(IObservable<ChunkGroup<DateTime, TGroupKey>> source)
         {
             return Process(source, key => key.GroupKey, key => FormatChunkKey(key.ChunkKey));
         }
 
+        /// <summary>
+        /// Formats the path of the log file for each chunk group in the <paramref name="source"/>
+        /// sequence.
+        /// </summary>
+        /// <typeparam name="TGroupKey">The type of the key that identifies each group.</typeparam>
+        /// <param name="source">
+        /// The sequence of chunk groups, where each chunk key is the index of a chunk.
+        /// </param>
+        /// <returns>A sequence of strings with the path of the log file for each chunk.</returns>
         public IObservable<string> Process<TGroupKey>(IObservable<ChunkGroup<int, TGroupKey>> source)
         {
             return Process(source, key => key.GroupKey, key => FormatChunkKey(key.ChunkKey));

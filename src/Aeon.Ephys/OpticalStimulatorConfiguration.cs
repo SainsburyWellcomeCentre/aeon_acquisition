@@ -2,6 +2,18 @@
 
 public partial class OpticalStimulatorConfiguration
 {
+    /// <summary>
+    /// Converts the specified <see cref="OpticalStimulatorConfiguration"/> into the ONIX operator
+    /// that configures the headstage onboard optical stimulator.
+    /// </summary>
+    /// <param name="value">The configuration to convert.</param>
+    /// <returns>
+    /// An ONIX operator that configures the headstage onboard optical stimulator with the settings
+    /// in <paramref name="value"/>.
+    /// </returns>
+    /// <exception cref="System.ArgumentOutOfRangeException">
+    /// The number of pulses per burst or bursts per train in <paramref name="value"/> is negative.
+    /// </exception>
     public static explicit operator OpenEphys.Onix1.ConfigureHeadstage64OpticalStimulator(
         OpticalStimulatorConfiguration value)
     {

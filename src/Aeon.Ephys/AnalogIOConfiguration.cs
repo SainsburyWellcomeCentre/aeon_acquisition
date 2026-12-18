@@ -6,15 +6,28 @@ namespace Aeon.Ephys;
 public partial class AnalogIOConfiguration
 {
     /// <summary>
-    /// Reads the setting of one channel, falling back to the ONIX default when the list is
-    /// shorter than the board. The schema requires twelve entries, but the YAML deserializer
-    /// does not enforce it.
+    /// Reads the setting of one channel, or the ONIX default when the list has fewer entries than
+    /// the board has channels. The schema requires twelve entries, but the YAML deserializer does
+    /// not enforce it.
     /// </summary>
     static T ChannelSetting<T>(List<T> values, int channel, T fallback)
     {
         return values != null && channel < values.Count ? values[channel] : fallback;
     }
 
+    /// <summary>
+    /// Converts the specified <see cref="AnalogIOConfiguration"/> into the ONIX operator that
+    /// configures the breakout board analog IO channels.
+    /// </summary>
+    /// <remarks>
+    /// Each channel without an entry in the input range or direction list keeps the ONIX default,
+    /// which is a ten volt input range and the input direction.
+    /// </remarks>
+    /// <param name="value">The configuration to convert.</param>
+    /// <returns>
+    /// An ONIX operator that configures the breakout board analog IO channels with the settings in
+    /// <paramref name="value"/>.
+    /// </returns>
     public static explicit operator ConfigureAnalogIO(AnalogIOConfiguration value)
     {
         var ranges = value.InputRange;

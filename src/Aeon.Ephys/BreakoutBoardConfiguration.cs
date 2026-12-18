@@ -3,11 +3,22 @@ namespace Aeon.Ephys;
 public partial class BreakoutBoardConfiguration
 {
     /// <summary>
-    /// The name every breakout device is addressed by. The monitoring workflows ask for
-    /// devices by this name, so it is fixed rather than configured.
+    /// Represents the name by which every breakout board device is addressed.
     /// </summary>
     public const string BreakoutBoardName = "BreakoutBoard";
 
+    /// <summary>
+    /// Converts the specified <see cref="BreakoutBoardConfiguration"/> into the ONIX operator that
+    /// configures the breakout board.
+    /// </summary>
+    /// <param name="value">The configuration to convert.</param>
+    /// <returns>
+    /// An ONIX operator that configures the breakout board with the settings in
+    /// <paramref name="value"/>.
+    /// </returns>
+    /// <exception cref="System.ArgumentOutOfRangeException">
+    /// The heartbeat rate or the memory monitor sample rate in <paramref name="value"/> is negative.
+    /// </exception>
     public static explicit operator OpenEphys.Onix1.ConfigureBreakoutBoard(BreakoutBoardConfiguration value)
     {
         return new OpenEphys.Onix1.ConfigureBreakoutBoard

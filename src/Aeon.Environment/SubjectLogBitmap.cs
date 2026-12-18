@@ -9,6 +9,10 @@ using Bonsai.IO;
 
 namespace Aeon.Environment
 {
+    /// <summary>
+    /// Represents an operator that generates a timestamped screenshot of the monitoring
+    /// interface.
+    /// </summary>
     [Combinator]
     [Description("Generates a timestamped screenshot of the monitoring interface.")]
     [WorkflowElementCategory(ElementCategory.Sink)]
@@ -17,9 +21,26 @@ namespace Aeon.Environment
         // The default real-time reference is unix time in total seconds from 1904
         static readonly DateTime ReferenceTime = new DateTime(1904, 1, 1);
 
+        /// <summary>
+        /// Gets or sets the path of the folder where screenshots are saved.
+        /// </summary>
         [Editor(DesignTypes.FolderNameEditor, DesignTypes.UITypeEditor)]
+        [Description("The path of the folder where screenshots are saved.")]
         public string Path { get; set; }
 
+        /// <summary>
+        /// Saves a screenshot of the primary screen to a PNG file for each subject event in
+        /// the sequence.
+        /// </summary>
+        /// <param name="source">The sequence of timestamped subject events.</param>
+        /// <returns>
+        /// A sequence that is identical to the <paramref name="source"/> sequence but where
+        /// there is an additional side effect of saving a screenshot for each event.
+        /// </returns>
+        /// <remarks>
+        /// The name of each file includes the subject identifier and the timestamp of the
+        /// event.
+        /// </remarks>
         public IObservable<Timestamped<EnvironmentSubjectStateMetadata>> Process(IObservable<Timestamped<EnvironmentSubjectStateMetadata>> source)
         {
             return Process(source, value => value.Id);

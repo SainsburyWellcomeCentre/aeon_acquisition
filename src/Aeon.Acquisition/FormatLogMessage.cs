@@ -7,25 +7,40 @@ using System.Linq.Expressions;
 
 namespace Aeon.Acquisition
 {
+    /// <summary>
+    /// Represents an operator that generates a sequence of custom formatted prioritised messages
+    /// for the event log.
+    /// </summary>
     [Combinator]
     [DefaultProperty(nameof(Timestamp))]
     [WorkflowElementCategory(ElementCategory.Transform)]
     [Description("Generates a sequence of custom formatted prioritised messages for the event log.")]
     public class FormatLogMessage : Bonsai.Expressions.FormatBuilder
     {
+        /// <summary>
+        /// Gets or sets the priority level of the log message.
+        /// </summary>
         [Category("Metadata")]
         [Description("The priority level of the log message.")]
         public PriorityLevel Priority { get; set; }
 
+        /// <summary>
+        /// Gets or sets the type or category of the log message.
+        /// </summary>
         [Category("Metadata")]
         [Description("The type or category of the log message.")]
         public string Type { get; set; } = LogMessage.DefaultType;
 
+        /// <summary>
+        /// Gets or sets the inner property that will be selected as the timestamp for each
+        /// element of the sequence.
+        /// </summary>
         [Category("Metadata")]
         [Description("The inner property that will be selected as the timestamp for each element of the sequence.")]
         [Editor("Bonsai.Design.MemberSelectorEditor, Bonsai.Design", DesignTypes.UITypeEditor)]
         public string Timestamp { get; set; }
 
+        /// <inheritdoc/>
         protected override Expression BuildSelector(Expression expression)
         {
             var message = base.BuildSelector(expression);

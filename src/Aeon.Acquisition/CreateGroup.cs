@@ -12,27 +12,52 @@ using System.Reactive.Subjects;
 
 namespace Aeon.Acquisition
 {
+    /// <summary>
+    /// Represents an operator that creates a sequence of grouped observables for each key in the
+    /// input sequence.
+    /// </summary>
+    /// <remarks>
+    /// Each element of the input sequence creates a new grouped observable from the nested workflow.
+    /// The group key is the selected inner properties of the element. If the input sequence is a
+    /// sequence of groups, each input group creates a new group with the same key, and the key
+    /// selector must be empty.
+    /// </remarks>
     [Description("Creates a sequence of grouped observables for each key in the input sequence.")]
     public sealed class CreateGroup : WorkflowExpressionBuilder
     {
         static readonly Range<int> argumentRange = Range.Create(lowerBound: 1, upperBound: 1);
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CreateGroup"/> class.
+        /// </summary>
         public CreateGroup()
             : this(new ExpressionBuilderGraph())
         {
         }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CreateGroup"/> class with the specified
+        /// nested workflow.
+        /// </summary>
+        /// <param name="workflow">
+        /// The nested workflow that specifies the sequence of elements in each group.
+        /// </param>
         public CreateGroup(ExpressionBuilderGraph workflow)
             : base(workflow)
         {
         }
 
+        /// <summary>
+        /// Gets or sets the inner properties used as key for each group.
+        /// </summary>
         [Externalizable(false)]
         [Description("Specifies the inner properties used as key for each group.")]
         public string KeySelector { get; set; }
 
+        /// <inheritdoc/>
         public override Range<int> ArgumentRange => argumentRange;
 
+        /// <inheritdoc/>
         public override Expression Build(IEnumerable<Expression> arguments)
         {
             var source = arguments.FirstOrDefault();

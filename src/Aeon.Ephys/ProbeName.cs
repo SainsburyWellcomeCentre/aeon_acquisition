@@ -1,7 +1,7 @@
 namespace Aeon.Ephys
 {
     /// <summary>
-    /// Identifies one of the two probes addressed by a Neuropixels 2.0 headstage.
+    /// Specifies one of the two probes addressed by a Neuropixels 2.0 headstage.
     /// </summary>
     public enum ProbeName
     {

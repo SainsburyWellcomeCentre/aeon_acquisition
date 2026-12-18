@@ -6,11 +6,16 @@ using System.Windows.Forms;
 
 namespace Aeon.Foraging
 {
+    /// <summary>
+    /// Provides a type visualizer for sending event commands to a dispenser and displaying its
+    /// estimated number of units.
+    /// </summary>
     public class DispenserEventVisualizer : DialogTypeVisualizer
     {
         DispenserEventControl control;
         IDisposable stateSubscription;
 
+        /// <inheritdoc/>
         public override void Load(IServiceProvider provider)
         {
             var context = (ITypeVisualizerContext)provider.GetService(typeof(ITypeVisualizerContext));
@@ -42,10 +47,12 @@ namespace Aeon.Foraging
             }
         }
 
+        /// <inheritdoc/>
         public override void Show(object value)
         {
         }
 
+        /// <inheritdoc/>
         public override void Unload()
         {
             if (control != null)

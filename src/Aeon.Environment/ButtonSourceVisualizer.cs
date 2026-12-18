@@ -5,10 +5,14 @@ using System.Windows.Forms;
 
 namespace Aeon.Environment
 {
+    /// <summary>
+    /// Provides a type visualizer that displays a labeled button control.
+    /// </summary>
     public class ButtonSourceVisualizer : DialogTypeVisualizer
     {
         ButtonControl control;
 
+        /// <inheritdoc/>
         public override void Load(IServiceProvider provider)
         {
             var context = (ITypeVisualizerContext)provider.GetService(typeof(ITypeVisualizerContext));
@@ -25,10 +29,12 @@ namespace Aeon.Environment
             }
         }
 
+        /// <inheritdoc/>
         public override void Show(object value)
         {
         }
 
+        /// <inheritdoc/>
         public override void Unload()
         {
             if (control != null)

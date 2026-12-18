@@ -7,10 +7,15 @@ using System.Drawing;
 
 namespace Aeon.Environment
 {
+    /// <summary>
+    /// Provides a type visualizer that displays a property grid for editing global workflow
+    /// properties.
+    /// </summary>
     public sealed class ExternalizedPropertiesVisualizer : DialogTypeVisualizer
     {
         PropertyGrid control;
 
+        /// <inheritdoc/>
         public override void Load(IServiceProvider provider)
         {
             var workflowBuilder = (WorkflowBuilder)provider.GetService(typeof(WorkflowBuilder));
@@ -34,10 +39,12 @@ namespace Aeon.Environment
             }
         }
 
+        /// <inheritdoc/>
         public override void Show(object value)
         {
         }
 
+        /// <inheritdoc/>
         public override void Unload()
         {
             if (control != null)

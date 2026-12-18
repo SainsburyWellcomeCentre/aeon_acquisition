@@ -12,9 +12,16 @@ using MathNet.Numerics.Interpolation;
 
 namespace Aeon.Environment
 {
+    /// <summary>
+    /// Represents an operator that maps room light presets to a sequence of channel-value
+    /// messages to the room light controller.
+    /// </summary>
     [Description("Maps room light presets to a sequence of channel-value messages to the room light controller.")]
     public class InterpolateRoomLightPreset : Combinator<RoomLightPreset, RoomLightMessage>
     {
+        /// <summary>
+        /// Gets or sets the channel map for the fixtures in the room.
+        /// </summary>
         [XmlIgnore]
         [Description("Specifies the channel map for the fixtures in the room.")]
         public RoomFixtures Fixtures { get; set; }
@@ -70,6 +77,18 @@ namespace Aeon.Environment
             }
         }
 
+        /// <summary>
+        /// Maps each room light preset in the sequence to channel-value messages for every
+        /// channel of the corresponding fixtures, using the interpolation method of each
+        /// fixture.
+        /// </summary>
+        /// <param name="source">The sequence of room light presets to map.</param>
+        /// <returns>
+        /// A sequence of <see cref="RoomLightMessage"/> values for the room light controller.
+        /// </returns>
+        /// <exception cref="InvalidOperationException">
+        /// <see cref="Fixtures"/> is <see langword="null"/>.
+        /// </exception>
         public override IObservable<RoomLightMessage> Process(IObservable<RoomLightPreset> source)
         {
             var fixtures = Fixtures ?? throw new InvalidOperationException("No fixtures have been specified.");

@@ -2,6 +2,18 @@
 
 public partial class ElectricalStimulatorConfiguration
 {
+    /// <summary>
+    /// Converts the specified <see cref="ElectricalStimulatorConfiguration"/> into the ONIX operator
+    /// that configures the headstage onboard electrical stimulator.
+    /// </summary>
+    /// <param name="value">The configuration to convert.</param>
+    /// <returns>
+    /// An ONIX operator that configures the headstage onboard electrical stimulator with the settings
+    /// in <paramref name="value"/>.
+    /// </returns>
+    /// <exception cref="System.ArgumentOutOfRangeException">
+    /// A delay, duration, interval, or count in <paramref name="value"/> is negative.
+    /// </exception>
     public static explicit operator OpenEphys.Onix1.ConfigureHeadstage64ElectricalStimulator(
         ElectricalStimulatorConfiguration value)
     {
