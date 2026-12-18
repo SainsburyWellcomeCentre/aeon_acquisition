@@ -13,21 +13,21 @@ namespace Aeon.Environment
     public class CreateRoomLightPreset : Source<RoomLightPreset>
     {
         /// <summary>
-        /// Gets or sets the normalized light level to set on the cold-white channels.
+        /// Gets or sets the light level to set on the cold-white channels.
         /// </summary>
-        [Description("The normalized light level to set on the cold-white channels.")]
+        [Description("The light level to set on the cold-white channels.")]
         public float ColdWhite { get; set; }
 
         /// <summary>
-        /// Gets or sets the normalized light level to set on the warm-white channels.
+        /// Gets or sets the light level to set on the warm-white channels.
         /// </summary>
-        [Description("The normalized light level to set on the warm-white channels.")]
+        [Description("The light level to set on the warm-white channels.")]
         public float WarmWhite { get; set; }
 
         /// <summary>
-        /// Gets or sets the normalized light level to set on the red light channels.
+        /// Gets or sets the light level to set on the red light channels.
         /// </summary>
-        [Description("The normalized light level to set on the red light channels.")]
+        [Description("The light level to set on the red light channels.")]
         public float Red { get; set; }
 
         /// <summary>

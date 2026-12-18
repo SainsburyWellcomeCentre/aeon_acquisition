@@ -16,14 +16,16 @@ namespace Aeon.Acquisition
     /// <remarks>
     /// <para>
     /// Chunks divide time into consecutive intervals of <see cref="ChunkSize"/> hours, starting at
-    /// midnight of each day. The boundaries of each chunk depend only on time, not on the elements,
-    /// so the first and last chunks of a sequence may cover only part of their interval. If the
-    /// chunk size does not divide 24, the last chunk of each day ends at midnight.
+    /// midnight UTC of each day. The boundaries of each chunk depend only on time, not on the
+    /// elements, so the first and last chunks of a sequence may cover only part of their interval.
+    /// If the chunk size does not divide 24, the last chunk of each day ends at midnight UTC.
     /// </para>
     /// <para>
     /// By default, each chunk stays open until the source sequence terminates. If <see cref="ClosingDuration"/>
-    /// is specified, a chunk closes once the clock passes the end of the chunk plus the closing duration.
-    /// The clock is the heartbeat sequence if one is provided, and the element timestamps otherwise.
+    /// is specified, a chunk closes once the clock is more than <see cref="ChunkSize"/> hours plus the
+    /// closing duration past the start of the chunk. The clock is the heartbeat sequence if one is
+    /// provided, and the element timestamps otherwise. Without a closing duration, the heartbeat
+    /// sequence is ignored.
     /// </para>
     /// <para>
     /// For a sequence of groups, each group has its own chunks, and without a heartbeat sequence
@@ -209,7 +211,7 @@ namespace Aeon.Acquisition
         /// </typeparam>
         /// <param name="source">The sequence of timestamped values to group.</param>
         /// <returns>
-        /// A sequence of chunks, where the key of each chunk is the start time of the chunk.
+        /// A sequence of chunks, where the key of each chunk is the UTC start time of the chunk.
         /// </returns>
         public IObservable<IChunkedObservable<DateTime, Timestamped<TSource>>> Process<TSource>(IObservable<Timestamped<TSource>> source)
             => Process(source, value => value.Seconds, value => value, heartbeats: null);
@@ -219,7 +221,7 @@ namespace Aeon.Acquisition
         /// </summary>
         /// <param name="source">The sequence of Harp messages to group.</param>
         /// <returns>
-        /// A sequence of chunks, where the key of each chunk is the start time of the chunk.
+        /// A sequence of chunks, where the key of each chunk is the UTC start time of the chunk.
         /// </returns>
         public IObservable<IChunkedObservable<DateTime, HarpMessage>> Process(IObservable<HarpMessage> source)
             => Process(source, value => value.GetTimestamp(), value => value, heartbeats: null);
@@ -236,8 +238,8 @@ namespace Aeon.Acquisition
         /// the value, in seconds.
         /// </param>
         /// <returns>
-        /// A sequence of chunks of timestamped values, where the key of each chunk is the start
-        /// time of the chunk.
+        /// A sequence of chunks of timestamped values, where the key of each chunk is the UTC start time of
+        /// the chunk.
         /// </returns>
         public IObservable<IChunkedObservable<DateTime, Timestamped<TSource>>> Process<TSource>(IObservable<Tuple<TSource, double>> source)
             => Process(source, value => value.Item2, value => Timestamped.Create(value.Item1, value.Item2), heartbeats: null);
@@ -255,7 +257,7 @@ namespace Aeon.Acquisition
         /// The sequence of Harp messages whose timestamps advance the clock that closes each chunk.
         /// </param>
         /// <returns>
-        /// A sequence of chunks, where the key of each chunk is the start time of the chunk.
+        /// A sequence of chunks, where the key of each chunk is the UTC start time of the chunk.
         /// </returns>
         public IObservable<IChunkedObservable<DateTime, Timestamped<TSource>>> Process<TSource>(
             IObservable<Timestamped<TSource>> source,
@@ -271,7 +273,7 @@ namespace Aeon.Acquisition
         /// The sequence of Harp messages whose timestamps advance the clock that closes each chunk.
         /// </param>
         /// <returns>
-        /// A sequence of chunks, where the key of each chunk is the start time of the chunk.
+        /// A sequence of chunks, where the key of each chunk is the UTC start time of the chunk.
         /// </returns>
         public IObservable<IChunkedObservable<DateTime, HarpMessage>> Process(
             IObservable<HarpMessage> source,
@@ -293,8 +295,8 @@ namespace Aeon.Acquisition
         /// The sequence of Harp messages whose timestamps advance the clock that closes each chunk.
         /// </param>
         /// <returns>
-        /// A sequence of chunks of timestamped values, where the key of each chunk is the start
-        /// time of the chunk.
+        /// A sequence of chunks of timestamped values, where the key of each chunk is the UTC start time of
+        /// the chunk.
         /// </returns>
         public IObservable<IChunkedObservable<DateTime, Timestamped<TSource>>> Process<TSource>(
             IObservable<Tuple<TSource, double>> source,
@@ -315,8 +317,8 @@ namespace Aeon.Acquisition
         /// <param name="source">The sequence of groups of timestamped values to chunk.</param>
         /// <returns>
         /// A sequence of chunks, where the key of each chunk is a
-        /// <see cref="ChunkGroup{TChunkKey, TGroupKey}"/> object that holds the start time of the
-        /// chunk and the key of the group.
+        /// <see cref="ChunkGroup{TChunkKey, TGroupKey}"/> object that holds the UTC start time of the chunk
+        /// and the key of the group.
         /// </returns>
         public IObservable<IChunkedObservable<DateTime, TKey, Timestamped<TSource>>> Process<TKey, TSource>(
             IObservable<IGroupedObservable<TKey, Timestamped<TSource>>> source)
@@ -332,8 +334,8 @@ namespace Aeon.Acquisition
         /// <param name="source">The sequence of groups of Harp messages to chunk.</param>
         /// <returns>
         /// A sequence of chunks, where the key of each chunk is a
-        /// <see cref="ChunkGroup{TChunkKey, TGroupKey}"/> object that holds the start time of the
-        /// chunk and the key of the group.
+        /// <see cref="ChunkGroup{TChunkKey, TGroupKey}"/> object that holds the UTC start time of the chunk
+        /// and the key of the group.
         /// </returns>
         public IObservable<IChunkedObservable<DateTime, TKey, HarpMessage>> Process<TKey>(
             IObservable<IGroupedObservable<TKey, HarpMessage>> source)
@@ -356,8 +358,8 @@ namespace Aeon.Acquisition
         /// </param>
         /// <returns>
         /// A sequence of chunks of timestamped values, where the key of each chunk is a
-        /// <see cref="ChunkGroup{TChunkKey, TGroupKey}"/> object that holds the start time of the
-        /// chunk and the key of the group.
+        /// <see cref="ChunkGroup{TChunkKey, TGroupKey}"/> object that holds the UTC start time of the chunk
+        /// and the key of the group.
         /// </returns>
         public IObservable<IChunkedObservable<DateTime, TKey, Timestamped<TSource>>> Process<TKey, TSource>(
             IObservable<IGroupedObservable<TKey, Tuple<TSource, double>>> source)
@@ -381,8 +383,8 @@ namespace Aeon.Acquisition
         /// </param>
         /// <returns>
         /// A sequence of chunks, where the key of each chunk is a
-        /// <see cref="ChunkGroup{TChunkKey, TGroupKey}"/> object that holds the start time of the
-        /// chunk and the key of the group.
+        /// <see cref="ChunkGroup{TChunkKey, TGroupKey}"/> object that holds the UTC start time of the chunk
+        /// and the key of the group.
         /// </returns>
         public IObservable<IChunkedObservable<DateTime, TKey, Timestamped<TSource>>> Process<TKey, TSource>(
             IObservable<IGroupedObservable<TKey, Timestamped<TSource>>> source,
@@ -403,8 +405,8 @@ namespace Aeon.Acquisition
         /// </param>
         /// <returns>
         /// A sequence of chunks, where the key of each chunk is a
-        /// <see cref="ChunkGroup{TChunkKey, TGroupKey}"/> object that holds the start time of the
-        /// chunk and the key of the group.
+        /// <see cref="ChunkGroup{TChunkKey, TGroupKey}"/> object that holds the UTC start time of the chunk
+        /// and the key of the group.
         /// </returns>
         public IObservable<IChunkedObservable<DateTime, TKey, HarpMessage>> Process<TKey>(
             IObservable<IGroupedObservable<TKey, HarpMessage>> source,
@@ -432,8 +434,8 @@ namespace Aeon.Acquisition
         /// </param>
         /// <returns>
         /// A sequence of chunks of timestamped values, where the key of each chunk is a
-        /// <see cref="ChunkGroup{TChunkKey, TGroupKey}"/> object that holds the start time of the
-        /// chunk and the key of the group.
+        /// <see cref="ChunkGroup{TChunkKey, TGroupKey}"/> object that holds the UTC start time of the chunk
+        /// and the key of the group.
         /// </returns>
         public IObservable<IChunkedObservable<DateTime, TKey, Timestamped<TSource>>> Process<TKey, TSource>(
             IObservable<IGroupedObservable<TKey, Tuple<TSource, double>>> source,

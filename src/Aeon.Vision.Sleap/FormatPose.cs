@@ -123,8 +123,9 @@ namespace Aeon.Vision.Sleap
         /// </param>
         /// <returns>
         /// A sequence of <see cref="HarpMessage"/> objects, one for each pose in the
-        /// <paramref name="source"/> sequence, with the identity index followed by the position and
-        /// confidence of the centroid and each body part.
+        /// <paramref name="source"/> sequence, with the identity index, a single not-a-number value in
+        /// place of the identity scores, and the position and confidence of the centroid and each body
+        /// part.
         /// </returns>
         public IObservable<HarpMessage> Process(IObservable<Timestamped<Pose>> source)
         {
@@ -157,8 +158,9 @@ namespace Aeon.Vision.Sleap
         /// </param>
         /// <returns>
         /// A sequence of <see cref="HarpMessage"/> objects, one for each pose in every collection
-        /// in the <paramref name="source"/> sequence, with the identity index followed by the
-        /// position and confidence of the centroid and each body part.
+        /// in the <paramref name="source"/> sequence, with the identity index, a single not-a-number
+        /// value in place of the identity scores, and the position and confidence of the centroid and
+        /// each body part.
         /// </returns>
         public IObservable<HarpMessage> Process(IObservable<Timestamped<PoseCollection>> source)
         {
