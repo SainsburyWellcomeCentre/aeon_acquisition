@@ -14,6 +14,7 @@
   <ItemGroup>
     <PackageReference Include="Apache.Arrow" Version="23.0.0" />
     <PackageReference Include="Apache.Arrow.Compression" Version="23.0.0" />
+    <PackageReference Include="Bonsai.Core" Version="2.9.3" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.8.1" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
     <PackageReference Include="MSTest.TestAdapter" Version="4.3.2" />
