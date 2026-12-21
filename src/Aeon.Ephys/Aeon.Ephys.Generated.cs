@@ -905,8 +905,6 @@ namespace Aeon.Ephys
     public partial class EphysConfiguration
     {
     
-        private string _subject;
-    
         private Headstage _headstage;
     
         private BreakoutBoardConfiguration _breakoutBoard;
@@ -963,27 +961,8 @@ namespace Aeon.Ephys
     
         protected EphysConfiguration(EphysConfiguration other)
         {
-            _subject = other._subject;
             _headstage = other._headstage;
             _breakoutBoard = other._breakoutBoard;
-        }
-    
-        /// <summary>
-        /// The ID of the implanted subject.
-        /// </summary>
-        [Newtonsoft.Json.JsonPropertyAttribute("subject", Required=Newtonsoft.Json.Required.Always)]
-        [YamlDotNet.Serialization.YamlMemberAttribute(Alias="subject")]
-        [System.ComponentModel.DescriptionAttribute("The ID of the implanted subject.")]
-        public string Subject
-        {
-            get
-            {
-                return _subject;
-            }
-            set
-            {
-                _subject = value;
-            }
         }
     
         /// <summary>
@@ -1036,7 +1015,6 @@ namespace Aeon.Ephys
     
         protected virtual bool PrintMembers(System.Text.StringBuilder stringBuilder)
         {
-            stringBuilder.Append("Subject = " + _subject + ", ");
             stringBuilder.Append("Headstage = " + _headstage + ", ");
             stringBuilder.Append("BreakoutBoard = " + _breakoutBoard);
             return true;
